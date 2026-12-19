@@ -8,6 +8,7 @@ for f in $(git ls-files); do
   case "$f" in
     .gitignore|LICENSE|README.md|README.*.md|tools/check-public.sh|.githooks/pre-push) ;;
     skills/madmax/*.md|skills/madmax/references/*.md) ;;
+    assets/*.svg|assets/*.cast) ;;
     *) echo "not in allowlist: $f"; bad=1 ;;
   esac
 done

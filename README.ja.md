@@ -14,11 +14,19 @@
 - 変更はすべて、測ってから作り、デバイスで証明してから採用します。
 - どの層も自分たちで書き直してかまいません。ただし安全上の約束事は動かしません。
 
+![運用モデル：デバイス外の複数レーンが並行して作業し、コミットと既定でオフのスイッチを、デバイスに触れる唯一のレーンである統合担当に渡します。短いデバイスラウンドごとに、標準設定の対照群とスイッチをオンにした群をそれぞれ 3 回以上走らせ、独立した検証者が再計算した記録があるときだけ採用します。変更はすべて、測って、作って、証明します。](assets/operating-model.svg)
+
+## 実際に動かした様子
+![ターミナルの録画：npx skills add でインストールし、インストールされたファイルから grep で 11 の運用ルールを表示し、claude -p で架空の移植案件のレーン指示を書かせる](assets/demo.svg)
+
+クリーンなディレクトリでの実際の実行で、待ち時間だけを短縮しています。skills CLI でインストールし、インストールされたファイルから 11 の運用ルールを表示したあと、Claude Code（`claude -p`、Haiku）に架空の移植案件のレーン指示を書かせています。案件は、レトロゲーム機のエミュレータをシングルボードコンピュータで全速で動かすことです。録画の元データ：[assets/demo.cast](assets/demo.cast)（asciicast v2）。
+
 ## インストール
 [skills CLI](https://skills.sh) を使う場合（Claude Code、Codex、Cursor、Gemini CLI などに対応）：
 ```sh
 npx skills add akari-sora/madmax-skill          # 対話形式でエージェントを選ぶ
 npx skills add akari-sora/madmax-skill -g -y    # 全プロジェクトに、確認なしで
+npx skills add akari-sora/madmax-skill -a claude-code -y   # このプロジェクトの Claude Code だけに（デモで使ったもの）
 ```
 手動インストール：
 ```sh
