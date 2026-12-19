@@ -77,6 +77,12 @@ Discipline without ambition drifts into polishing small wins. Decide what to att
    on-device A/B with a stock control in the same session and a pinned commit plus artifact hash. Fix the adoption rule
    before reading results. n ≥ 3 is a floor: size n to the noise (a p95 needs about 20 runs) and use a rank test on a
    noisy host. Prove the final combination in one session as well; a switch that won alone can lose next to another.
+   - Measure the noise floor in the same session: run the control against itself (A/A) and compare the arm's gain with it.
+   - Adopt only when the lower bound of the gain's 95 % interval clears the declared threshold. Otherwise the arm is
+     **inconclusive**: it cannot be adopted, and it stays visible in the record. A close first result may be extended
+     once with more runs; never lower the threshold, widen exclusions or drop a failing check to make an arm pass.
+   - Cost travels with time: report the memory (and power, where it matters) of every arm next to its speedup, against
+     a declared budget. A clear time win can still fail on memory.
    *Why:* detector misses, timers that read zero, two-cause confounds and switches that interact all look like wins
    until measured.
 5. **Rewrite whatever layer is the bottleneck.** Prefer our own layer over patching vendor bytes, and keep vendor
@@ -159,6 +165,11 @@ changed, the measured effect, the commits and what's left.
 
 ## Companion skills
 - **Reverse engineering:** [leanrea](https://github.com/aicodeking/leanrea) (MIT). It routes by file type, gives a batched one-call recon per target and lists the traps. Install it next to this skill (`npx skills add aicodeking/leanrea`) instead of copying it here, so it stays current.
+
+- **Code-level hotspots on a dev machine:** [fast-anything](https://github.com/EL4CTEO/fast-anything) (MIT or Apache-2.0).
+  It profiles a repeatable command, tests each change in a private copy and keeps it only if checks and output match
+  and the gain clears the noise, with the diff and the memory cost. Use it for host-side code (tools, analyzers,
+  ports between languages); it does not reach a remote device.
 
 ## References
 See [REFERENCES.md](REFERENCES.md): other people's MadMax-style work, from fast syscall interception and Linux-on-phone

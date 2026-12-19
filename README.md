@@ -100,6 +100,7 @@ printf '\n%s\n' 'For porting, rehosting, emulator or performance work, read `.ag
 
 ## Companion skills
 - [leanrea](https://github.com/aicodeking/leanrea) for reverse engineering: `npx skills add aicodeking/leanrea`.
+- [fast-anything](https://github.com/EL4CTEO/fast-anything) for code-level hotspots on a dev machine: `npm i -g @el4cteo/fast-anything`.
 
 ## License
 MIT

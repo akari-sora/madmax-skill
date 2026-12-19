@@ -89,6 +89,7 @@ printf '\n%s\n' 'For porting, rehosting, emulator or performance work, read `.ag
 
 ## 併用するスキル
 - リバースエンジニアリングには [leanrea](https://github.com/aicodeking/leanrea)：`npx skills add aicodeking/leanrea`。
+- 開発マシン上のコードのホットスポットには [fast-anything](https://github.com/EL4CTEO/fast-anything)：`npm i -g @el4cteo/fast-anything`。
 
 ## ライセンス
 MIT

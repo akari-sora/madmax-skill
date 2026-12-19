@@ -89,6 +89,7 @@ printf '\n%s\n' 'For porting, rehosting, emulator or performance work, read `.ag
 
 ## 搭配的 skill
 - 逆向工程用 [leanrea](https://github.com/aicodeking/leanrea)：`npx skills add aicodeking/leanrea`。
+- 開發機上的程式碼熱點用 [fast-anything](https://github.com/EL4CTEO/fast-anything)：`npm i -g @el4cteo/fast-anything`。
 
 ## 授權
 MIT
