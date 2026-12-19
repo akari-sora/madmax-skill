@@ -12,6 +12,6 @@ its source; anything not confirmed there is marked **unverified**.
   ones, proved each black-box against the original under seeded identical conditions, and published the harness
   (https://github.com/LewisOrton/remote-desktop-benchmark). Its numbers are the project's own; its C stack used more CPU
   than libwebrtc at 1440p120 (36.4 vs 27.0%), and its size comparison sets a compressed installer against an
-  uncompressed library.
+  uncompressed library. Its approach is the build-our-own playbook in [references/arsenal.md](references/arsenal.md).
 - leanrea (https://github.com/aicodeking/leanrea): claim marking (seen / inferred / unknown) and batching probes,
-  adopted as rules 9 and 10.
+  adopted in SKILL.md's loop ("Report honestly" and "Turns cost more than bytes").

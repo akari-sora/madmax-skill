@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600" role="img" aria-labelledby="t d">
   <title id="t">MadMax mode: the operating model</title>
-  <desc id="d">Off-device lanes work in parallel and hand a commit plus an off-by-default switch to one integrator. The integrator is the only lane on the device. It leases the device for a short round with a stock control arm A and a switch-on arm B, n of at least 3 each. The round produces a receipt with the pinned commit, artifact hash, median and p95, an independent recompute and a verdict. Every change goes measure, build, prove, then on to the next bottleneck. Hard rules never move.</desc>
+  <desc id="d">Off-device lanes work in parallel and hand a commit plus an off-by-default switch to one integrator. The integrator is the only lane on the device. It leases the device for a short round with a stock control arm A and a switch-on arm B, with n sized to the noise (at least 3) and an A/A run of the control for the noise floor. The round produces a receipt with the pinned commit, artifact hash, the 95 % lower bound of the gain against the declared threshold, an independent recompute and a verdict. Every change goes measure, build, prove, then on to the next bottleneck. Hard rules never move.</desc>
   <defs>
     <style>
       .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
@@ -117,7 +117,7 @@
     <circle cx="899" cy="203" r="4.5" fill="#34d399"/>
     <line x1="883" y1="194" x2="883" y2="212" stroke="#e6edf3" stroke-width="1.5"/>
 
-    <text class="t12" x="668" y="233">n ≥ 3 per arm · median and p95 · same session</text>
+    <text class="t12" x="668" y="233">A/A floor · n sized to the noise · same session</text>
   </g>
 
   <path class="wire" d="M809,246 L809,260" marker-end="url(#ah)"/>
@@ -129,7 +129,7 @@
     <g class="mono" style="font-size:12px">
       <text x="668" y="308" fill="#8b98a8">commit</text>   <text x="756" y="308" fill="#c9d4df">pinned</text>
       <text x="668" y="324" fill="#8b98a8">artifact</text> <text x="756" y="324" fill="#c9d4df">sha256 hash</text>
-      <text x="668" y="340" fill="#8b98a8">A/B</text>      <text x="756" y="340" fill="#c9d4df">n ≥ 3 · median · p95</text>
+      <text x="668" y="340" fill="#8b98a8">A/B</text>      <text x="756" y="340" fill="#c9d4df">95 % CI clears bar</text>
       <text x="668" y="356" fill="#8b98a8">verifier</text> <text x="756" y="356" fill="#c9d4df">recomputed from raw logs</text>
       <text x="668" y="372" fill="#8b98a8">verdict</text>  <text x="756" y="372" fill="#34d399">adopt</text><text x="798" y="372" fill="#8b98a8">/</text><text x="814" y="372" fill="#f87171">keep it off</text>
     </g>

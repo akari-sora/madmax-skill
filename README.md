@@ -18,13 +18,21 @@ verifier are in [showcase/](showcase/README.md).
 Micro-tuning the boot: best 1.06× in the final session (not adopted). Climbing the ladder to its top rung (don't do the work: restore a
 snapshot): 4.04×.
 
-`madmax` is an agent skill: an operating method, not a library. It is for porting an OS or runtime onto unsupported
-hardware, rehosting, emulators and performance pushes. Many agents work in parallel off the device, and one integrator
-owns the scarce device and runs short, switch-gated A/B rounds. Every change is measured, then built, then proved.
-Any layer may be rewritten. The safety rules never move.
+`madmax` is an agent skill: an operating method, not a library. Its first line is the whole idea: **highest
+performance first, by any means, with no fixed method.** Build our own when nothing fits or what exists is too heavy,
+compile everything ahead to native code for this CPU, take the platform's own fast path, or skip the work entirely.
+Those are examples, not the rule, and the rule applies everywhere: the runtime, the test harness, device control,
+builds, transfer, verification and the agents' own coordination. It never includes bypassing protection, and the
+safety rules never move.
+
+It is for porting an OS or runtime onto unsupported hardware, rehosting, emulators and performance pushes. Every task
+starts with one required artifact, before any implementation: a target multiple on a pinned workload, an inventory of
+every component (stock, heavy or ours) and a bold-options table ranked by ceiling, ending in an "anything else?" row.
+Many agents work in parallel off the device, and one integrator owns the scarce device and runs short, switch-gated
+A/B rounds. Every change is measured, then built, then proved.
 
 ## How it works
-![The operating model: off-device lanes work in parallel and hand a commit plus an off-by-default switch to one integrator, the only lane on the device. Each short device round runs a stock control arm and a switch-on arm, n of at least 3, and a change is adopted only on a receipt that an independent verifier recomputed. Every change goes measure, build, prove.](assets/operating-model.svg)
+![The operating model: off-device lanes work in parallel and hand a commit plus an off-by-default switch to one integrator, the only lane on the device. Each short device round runs a stock control arm and a switch-on arm, with n sized to the noise and an A/A floor, and a change is adopted only when the 95 % bound clears the bar on a receipt that an independent verifier recomputed. Every change goes measure, build, prove.](assets/operating-model.svg)
 
 ## Install
 With the [skills CLI](https://skills.sh) (Claude Code, Codex, Cursor, Gemini CLI and others):
@@ -42,13 +50,13 @@ mkdir -p ~/.claude/skills && cp -R madmax-skill/skills/madmax ~/.claude/skills/
 Per project: copy `skills/madmax` into `<project>/.claude/skills/`. Then say "madmax" or "max performance" to an agent, or
 ask it to read the skill.
 
-![Terminal recording: npx skills add installs the skill, grep lists the Aim-first steps and the eleven operating rules from the installed copy, then claude -p aims a made-up port and writes its first lane brief](assets/demo.svg)
+![Terminal recording: npx skills add installs the skill, grep lists the skill's steps from the installed copy, then claude -p aims a made-up port and writes its first lane brief (recorded with an earlier version of the skill)](assets/demo.svg)
 
-A real run in a clean directory: a script typed the commands and they really ran; only the timing is edited (waits
-shortened, reading pauses added). It installs the skill with the skills CLI, lists the
-Aim-first steps and the eleven operating rules from the installed copy, then asks Claude Code (`claude -p`, Haiku) to
-aim a made-up port and write its first lane brief: a retro console emulator at full speed on a single-board computer. Recording:
-[assets/demo.cast](assets/demo.cast) (asciicast v2).
+A real run in a clean directory, recorded with an earlier version of the skill (before the first-artifact layout): a
+script typed the commands and they really ran; only the timing is edited (waits shortened, reading pauses added). It
+installs the skill with the skills CLI, lists the skill's steps from the installed copy, then asks Claude Code
+(`claude -p`, Haiku) to aim a made-up port and write its first lane brief: a retro console emulator at full speed on a
+single-board computer. Recording: [assets/demo.cast](assets/demo.cast) (asciicast v2).
 
 ## Use with other agent harnesses
 `madmax` is a plain Agent Skill (a folder with `SKILL.md`), so most coding agents load it as is. Install it with the
@@ -92,9 +100,14 @@ printf '\n%s\n' 'For porting, rehosting, emulator or performance work, read `.ag
 ```
 
 ## What is in it
-- [skills/madmax/SKILL.md](skills/madmax/SKILL.md): the method. It opens with "Aim first" (a target multiple, levers ranked by
-  ceiling, the lever ladder, fit-for-purpose acceptance, time-boxed lanes), then eleven operating rules, each with its
-  reason, the hard rules, and a lane brief template.
+- [skills/madmax/SKILL.md](skills/madmax/SKILL.md): the core, short enough to read in one sitting. The identity line, the
+  required first artifact (target multiple, component inventory, bold-options table), the one lever order, the loop
+  (measure, build, prove, with a screen tier and a promote tier of evidence), the scarce-device summary, the hard rules
+  and a lane brief template.
+- [skills/madmax/references/arsenal.md](skills/madmax/references/arsenal.md): the levers in detail, the build-our-own
+  playbook (the TailRemote spirit), patterns that worked, and the evidence rules with their reasons.
+- [skills/madmax/references/device-swarm.md](skills/madmax/references/device-swarm.md): many agents on one scarce
+  device: one integrator, off-device lanes, short rounds, chained sessions, lease and queue, one lead and its handover.
 - [skills/madmax/REFERENCES.md](skills/madmax/REFERENCES.md): other people's MadMax-style work, with sources.
 - [showcase/](showcase/README.md): the real run shown at the top, with its scripts, raw logs, receipts and verifier.
 
