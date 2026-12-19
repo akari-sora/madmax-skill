@@ -1,0 +1,4 @@
+stock      n=25 median=  3212.2 p95=  3497.0
+liftoff    n=25 median=  3041.9 p95=  3245.0  x1.06  p=0.00044  verdict=adopt
+madmax     n=25 median=   809.8 p95=   917.9  x3.97  p=1.4e-09  verdict=adopt
+VERIFIED: all numbers match

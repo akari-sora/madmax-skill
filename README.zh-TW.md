@@ -6,6 +6,12 @@
 
 正本 repo：https://gitlab.com/aa22396584/madmax-skill（GitHub 是鏡像）
 
+![賽跑動畫，用兩次真實執行以 1 倍速重播：原版 v86 冷開機 x86 Linux 再畫出 Lua 曼德博集合，花 2.43 秒；MadMax 組還原已存好的狀態，0.60 秒完成，輸出相同](assets/race.gif)
+
+![結果圖：原版 2.43 秒，V8 --liftoff-only 2.30 秒（未採用），還原存好的狀態 0.60 秒（4.04 倍），Mac mini（Apple M6）上同一輪各 25 次的中位數；另列出四個被數字否決的改動](assets/results.svg)
+
+**真實跑過，不是示意圖。** 在 Mac mini（Apple M6）上用 v86 模擬器跑 x86 Linux，從程序啟動到在客體裡跑完 Lua，快了 4.04 倍（2.43 秒 → 0.60 秒，各 25 次的中位數，輸出完全相同）。量過五個候選改動，留下一個：不重新開機，直接還原存好的狀態。腳本、原始紀錄、收據和驗證程式都在 [showcase/](showcase/README.md)。
+
 `madmax` 是一份 agent skill，教的是做事方法，不是程式庫。適合的工作：把作業系統或執行環境移植到不支援的硬體、在別的平台上重新承載、做模擬器、衝效能。
 
 運作方式：
@@ -14,12 +20,8 @@
 - 每個改動都先量、再做、再證明。
 - 任何一層都可以自己重寫，但安全底線不動。
 
+## 運作方式
 ![運作模式：多條工作線在裝置以外平行開工，把 commit 和預設關閉的開關交給唯一碰裝置的整合者。每一輪很短的裝置測試都有原廠設定的對照組和開關打開的實驗組，各跑至少 3 次；要有獨立驗證者重算過的紀錄才採用。每個改動都是先量、再做、再證明。](assets/operating-model.svg)
-
-## 實際跑一次
-![終端機錄影：用 npx skills add 安裝、用 grep 從裝好的檔案列出十一條運作規則，再用 claude -p 為一個虛構的移植案寫分工說明](assets/demo.svg)
-
-在乾淨的目錄裡實際執行：指令由腳本輸入、真的有跑，只調整了時間（縮短等待、加上閱讀停頓）。先用 skills CLI 安裝，再從裝好的檔案列出十一條運作規則，最後請 Claude Code（`claude -p`，Haiku）為一個虛構的移植案寫分工說明：讓復古主機模擬器在單板電腦上全速跑。錄影原始檔：[assets/demo.cast](assets/demo.cast)（asciicast v2）。
 
 ## 安裝
 用 [skills CLI](https://skills.sh)（支援 Claude Code、Codex、Cursor、Gemini CLI 等）：
@@ -34,6 +36,10 @@ git clone https://gitlab.com/aa22396584/madmax-skill
 mkdir -p ~/.claude/skills && cp -R madmax-skill/skills/madmax ~/.claude/skills/
 ```
 只想在單一專案裡用，就把 `skills/madmax` 放進 `<專案>/.claude/skills/`。
+
+![終端機錄影：用 npx skills add 安裝、用 grep 從裝好的檔案列出十一條運作規則，再用 claude -p 為一個虛構的移植案寫分工說明](assets/demo.svg)
+
+在乾淨的目錄裡實際執行：指令由腳本輸入、真的有跑，只調整了時間（縮短等待、加上閱讀停頓）。先用 skills CLI 安裝，再從裝好的檔案列出十一條運作規則，最後請 Claude Code（`claude -p`，Haiku）為一個虛構的移植案寫分工說明：讓復古主機模擬器在單板電腦上全速跑。錄影原始檔：[assets/demo.cast](assets/demo.cast)（asciicast v2）。
 
 ## 搭配其他 agent 工具使用
 `madmax` 是標準的 Agent Skill（一個含 `SKILL.md` 的資料夾），大多數程式 agent 都能直接載入。用 skills CLI 加上工具對應的 id 安裝，或把 `skills/madmax` 複製到下表列出的任一資料夾：
@@ -77,6 +83,7 @@ printf '\n%s\n' 'For porting, rehosting, emulator or performance work, read `.ag
 ## 內容
 - [skills/madmax/SKILL.md](skills/madmax/SKILL.md)：方法本身：先是「先瞄準」（目標倍數、依天花板排序槓桿、槓桿階梯、依用途定驗收、每條 lane 限時），再來是十一條運作規則（每條附理由）、絕對不能破的規則，以及分工說明範本。
 - [skills/madmax/REFERENCES.md](skills/madmax/REFERENCES.md)：其他人 MadMax 風格的做法與來源。
+- [showcase/](showcase/README.md)：最上面那次真實執行，附腳本、原始紀錄、收據和驗證程式。
 
 ## 搭配的 skill
 - 逆向工程用 [leanrea](https://github.com/aicodeking/leanrea)：`npx skills add aicodeking/leanrea`。

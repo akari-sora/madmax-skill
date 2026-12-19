@@ -1,0 +1,13 @@
+Independent recompute of round 4 (the final session), by a second agent that was given only
+raw/round4.jsonl and the definitions (median; nearest-rank p25/p75/p95; speedup = stock median / arm
+median; two-sided Mann-Whitney U, normal approximation, tie and continuity corrections). It wrote its
+own code and did not read analyze.mjs, verify.py or the summaries. Its report, verbatim:
+
+- stock: n=25, median=2433.60, p25=2280.4, p75=2593.0, p95=2835.9, speedup=1.00, p=- (baseline)
+- liftoff: n=25, median=2297.20, p25=2268.5, p75=2385.3, p95=2670.2, speedup=1.06, MWU p=0.0808
+- madmax: n=25, median=602.00, p25=580.0, p75=630.4, p95=793.3, speedup=4.04, MWU p=1.42e-09
+- madmax_liftoff: n=25, median=618.40, p25=610.3, p75=652.2, p95=729.1, speedup=3.94, MWU p=1.42e-09
+- Output hashes: all 100 lines identical, first 12 characters 6731ebb26e75
+- load1 across all lines: min 5.13, max 9.53
+
+Compared with raw/round4.summary.json: every median, quartile, p95, speedup and p matches.

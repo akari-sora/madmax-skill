@@ -6,6 +6,12 @@
 
 主仓库：https://gitlab.com/aa22396584/madmax-skill（GitHub 是镜像）
 
+![赛跑动画，用两次真实运行以 1 倍速回放：原版 v86 冷启动 x86 Linux 再画出 Lua 曼德博集合，用时 2.43 秒；MadMax 组恢复已保存的状态，0.60 秒完成，输出相同](assets/race.gif)
+
+![结果图：原版 2.43 秒，V8 --liftoff-only 2.30 秒（未采纳），恢复已保存的状态 0.60 秒（4.04 倍），Mac mini（Apple M6）上同一轮各 25 次的中位数；另列出四个被数据否决的改动](assets/results.svg)
+
+**真实跑过，不是示意图。** 在 Mac mini（Apple M6）上用 v86 模拟器运行 x86 Linux，从进程启动到在客户机里跑完 Lua，快了 4.04 倍（2.43 秒 → 0.60 秒，各 25 次的中位数，输出完全相同）。测了五个候选改动，留下一个：不重新启动，直接恢复已保存的状态。脚本、原始日志、收据和验证程序都在 [showcase/](showcase/README.md)。
+
 `madmax` 是一份 agent skill，教的是做事的方法，不是代码库。适用于：把操作系统或运行环境移植到不受支持的硬件、在别的平台上重新承载（rehost）、模拟器、性能冲刺。
 
 运作方式：
@@ -14,12 +20,8 @@
 - 每个改动都先测量、再实现、再证明。
 - 任何一层都可以自己重写，但安全底线不动。
 
+## 运作方式
 ![运作模式：多条工作线在设备以外并行开工，把 commit 和默认关闭的开关交给唯一接触设备的整合者。每一轮很短的设备测试都有原厂设置的对照组和开关打开的实验组，各跑至少 3 次；要有独立验证者重算过的记录才采用。每个改动都是先测量、再实现、再证明。](assets/operating-model.svg)
-
-## 实际跑一遍
-![终端录屏：用 npx skills add 安装、用 grep 从装好的文件列出十一条运作规则，再用 claude -p 为一个虚构的移植项目写工作说明](assets/demo.svg)
-
-在干净的目录里实际运行：命令由脚本输入、真实执行，只调整了时间（缩短等待、加了阅读停顿）。先用 skills CLI 安装，再从装好的文件列出十一条运作规则，最后让 Claude Code（`claude -p`，Haiku）为一个虚构的移植项目写工作说明：让复古主机模拟器在单板计算机上全速运行。录屏原始文件：[assets/demo.cast](assets/demo.cast)（asciicast v2）。
 
 ## 安装
 用 [skills CLI](https://skills.sh)（支持 Claude Code、Codex、Cursor、Gemini CLI 等）：
@@ -34,6 +36,10 @@ git clone https://gitlab.com/aa22396584/madmax-skill
 mkdir -p ~/.claude/skills && cp -R madmax-skill/skills/madmax ~/.claude/skills/
 ```
 只想在某个项目里用，就把 `skills/madmax` 放进 `<项目>/.claude/skills/`。
+
+![终端录屏：用 npx skills add 安装、用 grep 从装好的文件列出十一条运作规则，再用 claude -p 为一个虚构的移植项目写工作说明](assets/demo.svg)
+
+在干净的目录里实际运行：命令由脚本输入、真实执行，只调整了时间（缩短等待、加了阅读停顿）。先用 skills CLI 安装，再从装好的文件列出十一条运作规则，最后让 Claude Code（`claude -p`，Haiku）为一个虚构的移植项目写工作说明：让复古主机模拟器在单板计算机上全速运行。录屏原始文件：[assets/demo.cast](assets/demo.cast)（asciicast v2）。
 
 ## 搭配其他 agent 工具使用
 `madmax` 是标准的 Agent Skill（一个含 `SKILL.md` 的文件夹），大多数编程 agent 都能直接加载。用 skills CLI 加上工具对应的 id 安装，或把 `skills/madmax` 复制到下表列出的任一文件夹：
@@ -77,6 +83,7 @@ printf '\n%s\n' 'For porting, rehosting, emulator or performance work, read `.ag
 ## 内容
 - [skills/madmax/SKILL.md](skills/madmax/SKILL.md)：方法本身：先是“先瞄准”（目标倍数、按上限排序杠杆、杠杆阶梯、按用途定验收、每条 lane 限时），再是十一条运作规则（每条附理由）、硬性规则和工作说明模板。
 - [skills/madmax/REFERENCES.md](skills/madmax/REFERENCES.md)：其他人 MadMax 风格的做法与来源。
+- [showcase/](showcase/README.md)：最上面那次真实运行，附脚本、原始日志、收据和验证程序。
 
 ## 搭配的 skill
 - 逆向工程用 [leanrea](https://github.com/aicodeking/leanrea)：`npx skills add aicodeking/leanrea`。

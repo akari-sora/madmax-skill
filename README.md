@@ -6,21 +6,22 @@
 
 Canonical repository: https://gitlab.com/aa22396584/madmax-skill (GitHub is a mirror)
 
+![Race, replayed at 1× from two real runs: stock v86 cold-boots x86 Linux and renders a Lua Mandelbrot in 2.43 s; the MadMax arm restores a saved state and finishes in 0.60 s with the same output](assets/race.gif)
+
+![Results: stock 2.43 s, V8 --liftoff-only 2.30 s (not adopted), restoring a saved state 0.60 s (4.04×), median of 25 runs per arm in one session on a Mac mini (Apple M6); four lanes rejected by their numbers](assets/results.svg)
+
+**A real run, not a mock-up.** On a Mac mini (Apple M6), x86 Linux inside the v86 emulator got from process start to a
+Lua result 4.04× sooner: 2.43 s → 0.60 s, the median of 25 runs per arm, with identical output. Five candidate changes
+were measured and one survived: restoring a saved state instead of booting. Scripts, raw logs, receipts and the
+verifier are in [showcase/](showcase/README.md).
+
 `madmax` is an agent skill: an operating method, not a library. It is for porting an OS or runtime onto unsupported
 hardware, rehosting, emulators and performance pushes. Many agents work in parallel off the device, and one integrator
 owns the scarce device and runs short, switch-gated A/B rounds. Every change is measured, then built, then proved.
 Any layer may be rewritten. The safety rules never move.
 
+## How it works
 ![The operating model: off-device lanes work in parallel and hand a commit plus an off-by-default switch to one integrator, the only lane on the device. Each short device round runs a stock control arm and a switch-on arm, n of at least 3, and a change is adopted only on a receipt that an independent verifier recomputed. Every change goes measure, build, prove.](assets/operating-model.svg)
-
-## See it run
-![Terminal recording: npx skills add installs the skill, grep lists its eleven operating rules from the installed copy, then claude -p writes a lane brief for a made-up port](assets/demo.svg)
-
-A real run in a clean directory: a script typed the commands and they really ran; only the timing is edited (waits
-shortened, reading pauses added). It installs the skill with the skills CLI, lists the
-eleven operating rules from the installed copy, then asks Claude Code (`claude -p`, Haiku) for a lane brief for a
-made-up port: a retro console emulator at full speed on a single-board computer. Recording:
-[assets/demo.cast](assets/demo.cast) (asciicast v2).
 
 ## Install
 With the [skills CLI](https://skills.sh) (Claude Code, Codex, Cursor, Gemini CLI and others):
@@ -37,6 +38,14 @@ mkdir -p ~/.claude/skills && cp -R madmax-skill/skills/madmax ~/.claude/skills/
 ```
 Per project: copy `skills/madmax` into `<project>/.claude/skills/`. Then say "madmax" or "max performance" to an agent, or
 ask it to read the skill.
+
+![Terminal recording: npx skills add installs the skill, grep lists its eleven operating rules from the installed copy, then claude -p writes a lane brief for a made-up port](assets/demo.svg)
+
+A real run in a clean directory: a script typed the commands and they really ran; only the timing is edited (waits
+shortened, reading pauses added). It installs the skill with the skills CLI, lists the
+eleven operating rules from the installed copy, then asks Claude Code (`claude -p`, Haiku) for a lane brief for a
+made-up port: a retro console emulator at full speed on a single-board computer. Recording:
+[assets/demo.cast](assets/demo.cast) (asciicast v2).
 
 ## Use with other agent harnesses
 `madmax` is a plain Agent Skill (a folder with `SKILL.md`), so most coding agents load it as is. Install it with the
@@ -84,6 +93,7 @@ printf '\n%s\n' 'For porting, rehosting, emulator or performance work, read `.ag
   ceiling, the lever ladder, fit-for-purpose acceptance, time-boxed lanes), then eleven operating rules, each with its
   reason, the hard rules, and a lane brief template.
 - [skills/madmax/REFERENCES.md](skills/madmax/REFERENCES.md): other people's MadMax-style work, with sources.
+- [showcase/](showcase/README.md): the real run shown at the top, with its scripts, raw logs, receipts and verifier.
 
 ## Companion skills
 - [leanrea](https://github.com/aicodeking/leanrea) for reverse engineering: `npx skills add aicodeking/leanrea`.

@@ -1,0 +1,7 @@
+stock      n=20 median=  3115.2 p95=  3502.7
+pty        n=20 median=  2934.8 p95=  3233.2  x1.06  p=0.064  verdict=reject
+quiet      n=20 median=  2994.0 p95=  3232.0  x1.04  p=0.041  verdict=reject
+liftoff    n=20 median=  2916.2 p95=  3084.0  x1.07  p=0.00062  verdict=adopt
+lazy       n=20 median=  3007.1 p95=  3466.3  x1.04  p=0.21  verdict=reject
+restore    n=20 median=   756.9 p95=   813.4  x4.12  p=6.8e-08  verdict=adopt
+VERIFIED: all numbers match

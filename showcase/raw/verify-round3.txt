@@ -1,0 +1,3 @@
+restore    n=25 median=   555.8 p95=   617.4
+restore_liftoff n=25 median=   612.6 p95=   638.5  x0.91  p=2.2e-07  verdict=reject
+VERIFIED: all numbers match

@@ -1,0 +1,12 @@
+{
+  "name": "madmax-showcase-v86",
+  "private": true,
+  "description": "A real MadMax run: x86 Linux in v86 under Node, from process start to a Lua result.",
+  "type": "module",
+  "dependencies": {
+    "v86": "0.5.494"
+  },
+  "optionalDependencies": {
+    "@resvg/resvg-js": "2.6.2"
+  }
+}

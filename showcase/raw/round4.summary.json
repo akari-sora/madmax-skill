@@ -1,0 +1,146 @@
+{
+ "round": "r4",
+ "rule": "adopt if median ms_total improves >= 3%, Mann-Whitney p < 0.01, p95 not worse, output hash equal",
+ "arms": {
+  "stock": {
+   "n": 25,
+   "errors": 0,
+   "ms_total": {
+    "median": 2433.6,
+    "p25": 2280.4,
+    "p75": 2593,
+    "p95": 2835.9,
+    "min": 2212,
+    "max": 2925.5
+   },
+   "ms_to_shell": {
+    "median": 1816.5,
+    "p95": 2147.6
+   },
+   "ms_job": {
+    "median": 611.7,
+    "p95": 704.4
+   },
+   "output_hash_equal_to_stock": true,
+   "switches": {
+    "MM_PTY": false,
+    "MM_QUIET": false,
+    "MM_RESTORE": false
+   },
+   "v8_flags": [],
+   "cmdline": "tsc=reliable mitigations=off random.trust_cpu=on"
+  },
+  "liftoff": {
+   "n": 25,
+   "errors": 0,
+   "ms_total": {
+    "median": 2297.2,
+    "p25": 2268.5,
+    "p75": 2385.3,
+    "p95": 2670.2,
+    "min": 2221.6,
+    "max": 3083.3
+   },
+   "ms_to_shell": {
+    "median": 1784.1,
+    "p95": 2063.7
+   },
+   "ms_job": {
+    "median": 502.1,
+    "p95": 608.3
+   },
+   "output_hash_equal_to_stock": true,
+   "switches": {
+    "MM_PTY": false,
+    "MM_QUIET": false,
+    "MM_RESTORE": false
+   },
+   "v8_flags": [
+    "--liftoff-only"
+   ],
+   "cmdline": "tsc=reliable mitigations=off random.trust_cpu=on",
+   "vs_stock": {
+    "median_gain_pct": 5.6,
+    "speedup": 1.06,
+    "mwu_p": 0.0808,
+    "mwu_z": 1.75,
+    "p95_not_worse": true
+   },
+   "verdict": "reject"
+  },
+  "madmax": {
+   "n": 25,
+   "errors": 0,
+   "ms_total": {
+    "median": 602,
+    "p25": 580,
+    "p75": 630.4,
+    "p95": 793.3,
+    "min": 564.9,
+    "max": 954
+   },
+   "ms_to_shell": {
+    "median": 75.8,
+    "p95": 101.3
+   },
+   "ms_job": {
+    "median": 528,
+    "p95": 710.9
+   },
+   "output_hash_equal_to_stock": true,
+   "switches": {
+    "MM_PTY": false,
+    "MM_QUIET": null,
+    "MM_RESTORE": true
+   },
+   "v8_flags": [],
+   "cmdline": "tsc=reliable mitigations=off random.trust_cpu=on",
+   "vs_stock": {
+    "median_gain_pct": 75.26,
+    "speedup": 4.04,
+    "mwu_p": 1.42e-9,
+    "mwu_z": 6.05,
+    "p95_not_worse": true
+   },
+   "verdict": "adopt"
+  },
+  "madmax_liftoff": {
+   "n": 25,
+   "errors": 0,
+   "ms_total": {
+    "median": 618.4,
+    "p25": 610.3,
+    "p75": 652.2,
+    "p95": 729.1,
+    "min": 597,
+    "max": 868.6
+   },
+   "ms_to_shell": {
+    "median": 81,
+    "p95": 100.5
+   },
+   "ms_job": {
+    "median": 535.3,
+    "p95": 644.7
+   },
+   "output_hash_equal_to_stock": true,
+   "switches": {
+    "MM_PTY": false,
+    "MM_QUIET": null,
+    "MM_RESTORE": true
+   },
+   "v8_flags": [
+    "--liftoff-only"
+   ],
+   "cmdline": "tsc=reliable mitigations=off random.trust_cpu=on",
+   "vs_stock": {
+    "median_gain_pct": 74.59,
+    "speedup": 3.94,
+    "mwu_p": 1.42e-9,
+    "mwu_z": 6.05,
+    "p95_not_worse": true
+   },
+   "verdict": "adopt"
+  }
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "rule": "fixed before any round result was read: adopt if the median of ms_total improves >= 3 %, Mann-Whitney U p < 0.01, p95 not worse, and every output hash equals the control's",
+ "rejected": {
+  "tty: kernel pty.legacy_count=0 (round 1)": {
+   "n": 20,
+   "ms_total_median": 2934.8,
+   "ms_total_p95": 3233.2,
+   "ms_to_shell_median": 2260.9,
+   "ms_job_median": 695,
+   "speedup_vs_control": 1.06,
+   "median_gain_pct": 5.79,
+   "mwu_p": 0.0639,
+   "verdict_by_rule": "reject",
+   "why": "pty_init fell from 762.87 ms to 0.75 ms in the kernel log, but the async initramfs unpack filled the gap; end to end it did not clear p < 0.01"
+  },
+  "console: kernel quiet (round 1)": {
+   "n": 20,
+   "ms_total_median": 2994,
+   "ms_total_p95": 3232,
+   "ms_to_shell_median": 2283.9,
+   "ms_job_median": 674.8,
+   "speedup_vs_control": 1.04,
+   "median_gain_pct": 3.89,
+   "mwu_p": 0.0411,
+   "verdict_by_rule": "reject",
+   "why": "less kernel log on the VGA console; did not clear p < 0.01"
+  },
+  "wasm-lazy: V8 --wasm-lazy-compilation (round 1)": {
+   "n": 20,
+   "ms_total_median": 3007.05,
+   "ms_total_p95": 3466.3,
+   "ms_to_shell_median": 2298.75,
+   "ms_job_median": 661.3,
+   "speedup_vs_control": 1.04,
+   "median_gain_pct": 3.47,
+   "mwu_p": 0.208,
+   "verdict_by_rule": "reject",
+   "why": "no clear effect"
+  },
+  "wasm-tier on top of restore: V8 --liftoff-only (round 3)": {
+   "n": 25,
+   "ms_total_median": 612.6,
+   "ms_total_p95": 638.5,
+   "ms_to_shell_median": 76.7,
+   "ms_job_median": 532.5,
+   "speedup_vs_control": 0.91,
+   "median_gain_pct": -10.22,
+   "mwu_p": 2.22e-07,
+   "verdict_by_rule": "reject",
+   "why": "slower than restore alone"
+  }
+ },
+ "raw_logs_sha256": {
+  "raw/round1.jsonl": "04888cffda7b3a439d609081edf9cbb88d3042bf00c255c3dfc0bca11968f470",
+  "raw/round1.summary.json": "efe2eccf0fe9cc837ef161538b5675d8d6ba2fa43c0585ddc0c7559b0765331f",
+  "raw/round2.jsonl": "76da795df4ba1c80114bb2d5d16675b4ae95ee431ed8d55ff507710fe6f66751",
+  "raw/round2.summary.json": "e44047b42119ad6a7845e3e612df740b4c327da154bc777ef3efc596cbd3532d",
+  "raw/round3.jsonl": "78ff192e33689189fb90397ba83a8ce0fb25977513377eaceb98fa6085bc1750",
+  "raw/round3.summary.json": "76b6ed87c43c9a07a83670f83e6a8795c63ae7a5a24bac31b714c11447c22852",
+  "raw/round4.jsonl": "ae909e5dfb161dc13b8cae9bbd338dfc22bebba000d86b4509fa48395fc45551",
+  "raw/round4.summary.json": "e5d2304981b016d7f977ef829c7325269b1c7c0f5c3717deb7167eb537ecec30"
+ }
+}

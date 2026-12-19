@@ -1,0 +1,21 @@
+{
+  "note": "Inputs are fetched by fetch.sh and checked by sha256; none of them is committed.",
+  "inputs": [
+    {"name": "buildroot-bzimage68.bin", "url": "https://i.copy.sh/buildroot-bzimage68.bin", "sha256": "507a759c70ab7a490a233be454d0b5b88bc667956a410b531cb4edc091e2eb1c", "size": 10068480,
+     "what": "Linux 6.8.12 (i686) with a built-in Buildroot initramfs (busybox, lua), the image v86's own examples boot",
+     "licence": "Linux kernel GPL-2.0, BusyBox GPL-2.0, Lua MIT; published by the v86 author, not redistributed here"},
+    {"name": "seabios.bin", "url": "https://raw.githubusercontent.com/copy/v86/3d290f2fcdde31e41a70374fc87fc6ba19bc6849/bios/seabios.bin", "sha256": "73e3f359102e3a9982c35fce98eb7cd08f18303ac7f1ba6ebfbe6cdc1c244d98", "size": 131072,
+     "what": "SeaBIOS build shipped in the v86 repository at the commit the npm package was built from", "licence": "LGPL-3.0 (SeaBIOS)"},
+    {"name": "vgabios.bin", "url": "https://raw.githubusercontent.com/copy/v86/3d290f2fcdde31e41a70374fc87fc6ba19bc6849/bios/vgabios.bin", "sha256": "a4bc0d80cc3ca028c73dafa8fee396b8d054ce87ebd8abfbd31b06b437607880", "size": 36352,
+     "what": "VGA BIOS shipped in the v86 repository at the same commit", "licence": "LGPL (as shipped in the v86 repository)"}
+  ],
+  "packages": [
+    {"name": "v86", "version": "0.5.494 (build +g3d290f2)", "pinned_by": "package-lock.json", "file": "node_modules/v86/build/v86.wasm", "sha256": "89743e8a7cceb91f8a702b0bd84b975711e7feacff7803f577cde3cb4087502a", "licence": "BSD-2-Clause"}
+  ],
+  "render_only": [
+    {"name": "IBMPlexMono-Regular.ttf", "url": "https://github.com/google/fonts/raw/main/ofl/ibmplexmono/IBMPlexMono-Regular.ttf", "sha256": "6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46", "licence": "OFL-1.1"},
+    {"name": "IBMPlexMono-SemiBold.ttf", "url": "https://github.com/google/fonts/raw/main/ofl/ibmplexmono/IBMPlexMono-SemiBold.ttf", "sha256": "d3c38e55c78f5b0f28009fddba4834ec503278936a5986032424c9bd2d23aa46", "licence": "OFL-1.1"},
+    {"name": "IBMPlexSans-Regular.ttf", "url": "https://github.com/IBM/plex/raw/master/packages/plex-sans/fonts/complete/ttf/IBMPlexSans-Regular.ttf", "sha256": "b47ebd72b5ce53b60f909033ff84d6fc12358cc147e2981f8c321ad3f36246b6", "licence": "OFL-1.1"},
+    {"name": "IBMPlexSans-SemiBold.ttf", "url": "https://github.com/IBM/plex/raw/master/packages/plex-sans/fonts/complete/ttf/IBMPlexSans-SemiBold.ttf", "sha256": "c51119b25f4a296da2b66edf3201b9aa1735091ed7efc1fca0313346f3851a4d", "licence": "OFL-1.1"}
+  ]
+}
