@@ -20,6 +20,9 @@ The mandate widens the engineering choices; it never relaxes the hard rules at t
 Discipline without ambition drifts into polishing small wins. Decide what to attack before building anything.
 1. **The target is a multiple on a pinned workload** (e.g. "3x faster cold start", "120 fps at stock settings").
    Every report names the current multiple against it.
+   The headline metric is what the user sees (e.g. tap -> content visible, not the launcher's own timer), and every
+   must-not-regress metric (e.g. login, quick settings, frame pacing) appears in every arm table; an arm that wins the
+   headline but regresses one of them is not adopted.
    *Why:* a run that reports "-10 % per step" for hours looks busy; "1.09x of 3x" shows at once that it is off course.
 2. **Rank levers by their ceiling before building**: share of the critical path x the speedup the lever could reach
    (Amdahl), from the first profile. Check what runs beside a cost before counting it: work that overlaps it (an async
@@ -55,6 +58,8 @@ Discipline without ambition drifts into polishing small wins. Decide what to att
    I/O, GPU, networking. Each lane works on its own branch from the integration branch and does functional checks on
    emulators, VMs or simulators. Off-device numbers are labelled as such.
    *Why:* the device is scarce; agents and emulators are not.
+   Cap lane output at device throughput: count the queued device-minutes before spawning or re-tasking a lane, and
+   pause lanes whose work could not reach the device within the window.
 3. **Short rounds.** One round on the device is a fixed budget (minutes, not hours) from lease to release, at stock
    settings, with fixed gates. Experiments ride inside the round as labelled A/B arms.
    - One build carries every change behind a switch that defaults to off; arms differ only by switches, so the control
@@ -97,6 +102,9 @@ Discipline without ambition drifts into polishing small wins. Decide what to att
    - When a lane stalls (rate limit, crash), the lead stops it through its own clean stop/release path and tells it,
      and the integrator keeps the device busy with queued work instead of waiting.
    - A queue that waits for a name nobody writes is a deadlock: make enqueueing automatic.
+   - The device lane is a chain of scripts on the device host, each waiting for the previous one's completion line.
+     The chain outlives the agents (rate limits, outages), so stage it to cover any expected gap. Never overwrite an
+     existing session script or log: take the next number.
    - The lead acts, not relays. If the device has been idle for more than one round's budget, the lead starts the next
      queued session itself on the current base, then hands the device back. Waiting for a lane to read its inbox is
      the most expensive state there is.
@@ -117,7 +125,9 @@ Discipline without ambition drifts into polishing small wins. Decide what to att
     - Two leads are one too many. When a second session resumes the same work, one leads and the other hands over
       through a single written state file (base branch, targets, rules, results, open items, owners) plus an inbox
       folder for handoffs. Never rely on cross-session messages being read.
-    - Before taking over, sweep every worktree for uncommitted work, commit it to a WIP branch and push it.
+    - Before taking over, sweep every worktree for uncommitted work, commit it to a WIP branch and push it; also sweep
+      non-git working folders, the stopped lanes' transcripts, and any callbacks other sessions owe the retired lead.
+    - Pins, the queue and the adoption rules live in the state file; messages only point to it.
     - Off-device emulators: give each lane its own port and adb server, and check the instance name before every
       command. A port clash can silently route one lane's commands into another lane's emulator.
 
