@@ -1,4 +1,4 @@
-# madmax
+# ![madmax：给 AI 编程 agent 用的 MadMax 模式](assets/banner.svg)
 
 **给 AI 编程 agent 用的「MadMax 模式」：让东西在原本不该能跑的地方跑起来，而且跑得快。**
 

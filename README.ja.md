@@ -1,4 +1,4 @@
-# madmax
+# ![madmax：AI コーディングエージェントのための MadMax モード](assets/banner.svg)
 
 **AI コーディングエージェントのための「MadMax モード」：本来動くはずのない場所で、それを動かし、しかも速く動かす。**
 

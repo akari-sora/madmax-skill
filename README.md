@@ -1,4 +1,4 @@
-# madmax
+# ![madmax: MadMax mode for AI coding agents](assets/banner.svg)
 
 **MadMax mode for AI coding agents: make something run, and run fast, where it was never meant to.**
 
