@@ -24,15 +24,29 @@ Discipline without ambition drifts into polishing small wins. Decide what to att
    must-not-regress metric (e.g. login, quick settings, frame pacing) appears in every arm table; an arm that wins the
    headline but regresses one of them is not adopted.
    *Why:* a run that reports "-10 % per step" for hours looks busy; "1.09x of 3x" shows at once that it is off course.
-2. **Rank levers by their ceiling before building**: share of the critical path x the speedup the lever could reach
+2. **List the bold options before ranking.** For every cost on the critical path, ask in order: can it be skipped
+   entirely? precomputed or compiled ahead? compiled for this exact CPU? rewritten as a minimal purpose-built
+   replacement? moved to a faster unit? Write the answers down, then rank them. Asked for "the bold way", answer with
+   this list, not with the one lever already in flight.
+   *Why:* a lead that only extends the current lane misses the large multiples (native compilation, self-written
+   replacements) that a plain checklist surfaces in a minute.
+3. **Rank levers by their ceiling before building**: share of the critical path x the speedup the lever could reach
    (Amdahl), from the first profile. Check what runs beside a cost before counting it: work that overlaps it (an async
    unpack, a background compile) refills the gap when it goes. If the obvious levers cannot add up to the target,
    change *what* is computed, not only how fast.
    *Why:* a 2x lever on 80 % of the time beats any number of kernel tweaks on the other 20 %, and removing a cost that
    something else was hiding behind frees almost nothing.
-3. **Climb the lever ladder, biggest rung first.** The first lanes take the top two or three rungs that apply, in
+4. **Climb the lever ladder, biggest rung first.** The first lanes take the top two or three rungs that apply, in
    parallel; micro-optimisation comes last.
-   - Don't do the work: skip, cache, snapshot/restore, prewarm, precompute, lazy.
+   - Don't do the work: skip, cache, snapshot/restore, prewarm, precompute, lazy. Stop work nobody asked for (e.g.
+     background services that start at login) instead of overlapping it.
+   - Compile it ahead and for this machine: AOT everything that runs on a JIT or interpreter (managed runtimes with
+     full compilation and app/boot images, JS code caches and startup snapshots, shader and pipeline caches,
+     translation caches); rebuild hot native code for the exact CPU with -mcpu, LTO and PGO/BOLT trained on the real
+     workload.
+   - Write it yourself: when a stock component is heavyweight for this one job, replace it with a minimal
+     purpose-built one behind the same interface (a terminal page instead of a general web terminal, a C stack instead
+     of a framework), proved black-box against the original.
    - Do less of it: fewer steps or iterations, smaller data or resolution plus upscale, a distilled or smaller model,
      early exit.
    - Run it on the right unit: GPU, NPU or matrix unit, int8/fp8, the platform's own fast path or service.
@@ -40,12 +54,12 @@ Discipline without ambition drifts into polishing small wins. Decide what to att
    - Micro-optimise: kernels, fusion, syscall paths.
    *Why:* the large multiples come from changing what runs (a prewarmed process pool for app start; no VM at all for
    a Linux terminal). A micro-optimisation only shrinks whatever the top rungs leave, so it pays last.
-4. **Declare the acceptance gate up front, fit for purpose.** Bit-exact only where correctness demands it (file systems,
+5. **Declare the acceptance gate up front, fit for purpose.** Bit-exact only where correctness demands it (file systems,
    IPC, guest images). For frames, media and generated output, a quality threshold (e.g. PSNR/SSIM or a perceptual
    metric against the reference, plus a side-by-side look) decides.
    *Why:* a bit-exact bar silently rules out whole rungs (step distillation, upscaling, int8) even when no user could
    tell the difference.
-5. **Time-box every lane and escalate.** If a lane's gain after a few rounds cannot reach its share of the target, kill
+6. **Time-box every lane and escalate.** If a lane's gain after a few rounds cannot reach its share of the target, kill
    it and start the next rung up. When the last few adopted changes together moved the multiple by little while the
    target is far, the next round must open a higher-rung lane, without waiting to be told.
    *Why:* the method must correct its own course; a lead should not have to say "be bolder".
