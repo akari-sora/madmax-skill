@@ -32,13 +32,13 @@ Discipline without ambition drifts into polishing small wins. Decide what to att
    - Run it on the right unit: GPU, NPU or matrix unit, int8/fp8, the platform's own fast path or service.
    - Overlap it: async handoff, pipelining, prewarmed pools.
    - Micro-optimise: kernels, fusion, syscall paths.
-   *Why:* in real runs the multiples came from the top rungs (an async prewarmed process pool: about 2.5x faster app
-   start; no VM at all for a Linux terminal), while syscall-level tuning moved nothing at the app level, and a diffusion model spent hours
-   on per-step kernels while 2x step-count and precision levers waited.
+   *Why:* the large multiples come from changing what runs (a prewarmed process pool for app start; no VM at all for
+   a Linux terminal). A micro-optimisation only shrinks whatever the top rungs leave, so it pays last.
 4. **Declare the acceptance gate up front, fit for purpose.** Bit-exact only where correctness demands it (file systems,
    IPC, guest images). For frames, media and generated output, a quality threshold (e.g. PSNR/SSIM or a perceptual
    metric against the reference, plus a side-by-side look) decides.
-   *Why:* parking a 2x lever because it is not bit-identical is the wrong default when no user could tell.
+   *Why:* a bit-exact bar silently rules out whole rungs (step distillation, upscaling, int8) even when no user could
+   tell the difference.
 5. **Time-box every lane and escalate.** If a lane's gain after a few rounds cannot reach its share of the target, kill
    it and start the next rung up. When the last few adopted changes together moved the multiple by little while the
    target is far, the next round must open a higher-rung lane, without waiting to be told.
