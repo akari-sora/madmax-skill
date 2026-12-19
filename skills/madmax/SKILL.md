@@ -17,10 +17,10 @@ lowest stable OS API, proved black-box against the original, with the harness pu
 crypto or key-storage component without a review. The mandate widens the engineering choices; the hard rules never move.
 
 ## First artifact (required, before any implementation)
-Output these three parts before any code, patch, build or device run. Asked later for "the bold way", answer with them
+Output these parts before any code, patch, build or device run. Asked later for "the bold way", answer with them
 again, not with the one lever already in flight. (Resuming shared work? Read the live state first: device-swarm.md.)
 
-**1. Target:** `<N>x on <pinned workload: input, machine, start and end points>; now <M>x of <N>x.`
+**1. Target:** `<N>x on <pinned workload: frozen input copy, machine, start and end points>; now <M>x of <N>x.`
 The headline metric is what the user sees (tap -> content visible, not an internal timer). Name the must-not-regress
 metrics (e.g. login, frame pacing, memory); they appear in every arm table, and an arm that regresses one is not adopted.
 
@@ -30,7 +30,10 @@ metrics (e.g. login, frame pacing, memory); they appear in every arm table, and 
 |---|---|---|---|---|
 | ... | runtime, harness, device control, build, transfer, verification or coordination | ... | number or "unmeasured" | yes, until measured clear |
 
-**3. Bold options, ranked by ceiling** (open-ended: add any row that could win):
+At least one row per place, all seven (write "none" if a place has nothing): the slow part is often outside the code.
+
+**3. Bold options, ranked by ceiling.** Keep every row below in this order (mark one n/a with the reason, never delete
+it), add your own rows above the last, and always end with **Anything else?** naming at least one idea the list missed.
 
 | Option | Applies to | Ceiling (share x speedup) | Cost / risk | Rank |
 |---|---|---|---|---|
@@ -47,6 +50,10 @@ Ceiling = share of the critical path x the speedup the option could reach (Amdah
 overlaps a cost before counting it. The first lanes take the top two or three rows in parallel; micro-optimisation
 comes last. If the rows cannot add up to the target, change *what* is computed, not only how fast.
 Every report, the first and the last, ends with **Bold options not taken**: each unworked row and why.
+
+**4. Device plan (only when a scarce device is involved):** the one integrator, the only lane on the device; the
+off-device lanes and what each hands over (a commit plus a switch that defaults to off); the round budget in minutes,
+its A/B arms differing only by those switches; the session chain (each starts on the previous one's completion line).
 
 ## Lever order (one order, used everywhere)
 Ask in this order, then rank the answers by ceiling: 1 don't do it, 2 compile ahead native for this CPU, 3 the
@@ -115,10 +122,9 @@ Reporting: a design point, then each measured result in 3–6 lines with numbers
 report: what changed, the measured effect, the commits, what's left, and bold options not taken.
 
 ## Companions and references
-- Reverse engineering: [leanrea](https://github.com/aicodeking/leanrea) (MIT). It routes by file type, batches recon
-  and lists the traps. Install it beside this skill (`npx skills add aicodeking/leanrea`) so it stays current.
-- Code-level hotspots on a dev machine: [fast-anything](https://github.com/EL4CTEO/fast-anything) (MIT or Apache-2.0).
-  It tests each change in a private copy and keeps it only if checks and output match and the gain clears the noise,
-  with the diff and the memory cost. Host-side code only; it does not reach a remote device.
-- [REFERENCES.md](REFERENCES.md): other people's MadMax-style work (syscall interception, Linux on phones, binary
-  translators, compatibility layers, shader caches).
+- Reverse engineering: [leanrea](https://github.com/aicodeking/leanrea) (MIT): routes by file type, batches recon, lists
+  the traps. Install it beside this skill (`npx skills add aicodeking/leanrea`) so it stays current.
+- Code-level hotspots on a dev machine: [fast-anything](https://github.com/EL4CTEO/fast-anything) (MIT or Apache-2.0):
+  keeps a change only if checks and output match and the gain clears the noise, with the diff and the memory cost.
+  Host-side code only; it does not reach a remote device.
+- [REFERENCES.md](REFERENCES.md): other people's MadMax-style work, with sources.

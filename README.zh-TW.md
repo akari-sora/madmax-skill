@@ -85,7 +85,7 @@ printf '\n%s\n' 'For porting, rehosting, emulator or performance work, read `.ag
 ```
 
 ## 內容
-- [skills/madmax/SKILL.md](skills/madmax/SKILL.md)：核心，一次就能讀完。開頭的精神宣言、必備的第一份產出（目標倍數、元件清單、大膽選項表）、唯一的槓桿順序、主迴圈（先量、再做、再證明；證據分成篩選級和採用級兩層）、稀缺裝置的摘要、絕對不能破的規則，以及分工說明範本。
+- [skills/madmax/SKILL.md](skills/madmax/SKILL.md)：核心，一次就能讀完。開頭的精神宣言、必備的第一份產出（目標倍數、元件清單、大膽選項表；牽涉稀缺裝置時再加一份裝置計畫）、唯一的槓桿順序、主迴圈（先量、再做、再證明；證據分成篩選級和採用級兩層）、稀缺裝置的摘要、絕對不能破的規則，以及分工說明範本。
 - [skills/madmax/references/arsenal.md](skills/madmax/references/arsenal.md)：各個槓桿的細節、自己做一個的打法（TailRemote 精神）、做過有效的模式，以及附理由的證據規則。
 - [skills/madmax/references/device-swarm.md](skills/madmax/references/device-swarm.md)：多個 agent 共用一台稀缺裝置的做法：一個整合者、裝置以外的工作線、短回合、一個接一個串起來的測試階段、租用與排隊，以及只有一個主導者和交接方式。
 - [skills/madmax/REFERENCES.md](skills/madmax/REFERENCES.md)：其他人 MadMax 風格的做法與來源。

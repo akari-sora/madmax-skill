@@ -101,9 +101,9 @@ printf '\n%s\n' 'For porting, rehosting, emulator or performance work, read `.ag
 
 ## What is in it
 - [skills/madmax/SKILL.md](skills/madmax/SKILL.md): the core, short enough to read in one sitting. The identity line, the
-  required first artifact (target multiple, component inventory, bold-options table), the one lever order, the loop
-  (measure, build, prove, with a screen tier and a promote tier of evidence), the scarce-device summary, the hard rules
-  and a lane brief template.
+  required first artifact (target multiple, component inventory, bold-options table, and a device plan when a scarce
+  device is involved), the one lever order, the loop (measure, build, prove, with a screen tier and a promote tier of
+  evidence), the scarce-device summary, the hard rules and a lane brief template.
 - [skills/madmax/references/arsenal.md](skills/madmax/references/arsenal.md): the levers in detail, the build-our-own
   playbook (the TailRemote spirit), patterns that worked, and the evidence rules with their reasons.
 - [skills/madmax/references/device-swarm.md](skills/madmax/references/device-swarm.md): many agents on one scarce

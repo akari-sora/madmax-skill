@@ -85,7 +85,7 @@ printf '\n%s\n' 'For porting, rehosting, emulator or performance work, read `.ag
 ```
 
 ## 内容
-- [skills/madmax/SKILL.md](skills/madmax/SKILL.md)：中核部分で、一度で読み切れる長さです。最初の一行、必須の最初の成果物（目標倍率、部品一覧、大胆な選択肢の表）、ただ一つのレバーの順序、基本の回し方（測る・作る・証明する。証拠はふるい分け段階と採用段階の 2 段）、希少なデバイスの要約、絶対に守るルール、レーン指示のテンプレート。
+- [skills/madmax/SKILL.md](skills/madmax/SKILL.md)：中核部分で、一度で読み切れる長さです。最初の一行、必須の最初の成果物（目標倍率、部品一覧、大胆な選択肢の表。希少なデバイスが絡むときはデバイス計画も）、ただ一つのレバーの順序、基本の回し方（測る・作る・証明する。証拠はふるい分け段階と採用段階の 2 段）、希少なデバイスの要約、絶対に守るルール、レーン指示のテンプレート。
 - [skills/madmax/references/arsenal.md](skills/madmax/references/arsenal.md)：レバーの詳細、自作の進め方（TailRemote の精神）、効果があったパターン、理由付きの証拠ルール。
 - [skills/madmax/references/device-swarm.md](skills/madmax/references/device-swarm.md)：多数のエージェントで 1 台の希少なデバイスを回す方法：統合担当は 1 人、デバイス外のレーン、短いラウンド、連鎖させるセッション、リースとキュー、リードは 1 人とその引き継ぎ。
 - [skills/madmax/REFERENCES.md](skills/madmax/REFERENCES.md)：他の人による MadMax 的な取り組みと、その出典。

@@ -11,7 +11,7 @@ the device never idles and agents never queue on it.
    them first: an input manifest, one harness whose switches all default to off, and a raw-log format.
 2. Check who holds each scarce device (lease, queue).
    Check: you know whether it is idle and who is next.
-Then the first artifact (target, inventory, bold options) still opens your first report.
+Then the first artifact (target, inventory, bold options, device plan) still opens your first report.
 
 ## One scarce device, one integrator
 - Only that lane touches the device. Other lanes hand over a commit plus the switch that enables it.
