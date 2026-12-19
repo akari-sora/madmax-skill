@@ -11,7 +11,8 @@ The mandate widens the engineering choices; it never relaxes the hard rules at t
 
 ## Before you start
 1. Read the live state: the handoff notes, the latest round results, the verification report, and the input manifest.
-   Check: you can name the integration branch, the integrator lane and the current round.
+   Check: you can name the integration branch, the integrator lane and the current round. For a new target, create them
+   first: an input manifest, one harness whose switches all default to off, and a raw-log format.
 2. Check who holds each scarce device (lease, queue).
    Check: you know whether it is idle and who is next.
 
@@ -20,10 +21,12 @@ Discipline without ambition drifts into polishing small wins. Decide what to att
 1. **The target is a multiple on a pinned workload** (e.g. "3x faster cold start", "120 fps at stock settings").
    Every report names the current multiple against it.
    *Why:* a run that reports "-10 % per step" for hours looks busy; "1.09x of 3x" shows at once that it is off course.
-2. **Rank levers by their ceiling before building**: share of total time x the speedup the lever could reach (Amdahl),
-   from the first profile. If the obvious levers cannot add up to the target, change *what* is computed, not only how
-   fast.
-   *Why:* a 2x lever on 80 % of the time beats any number of kernel tweaks on the other 20 %.
+2. **Rank levers by their ceiling before building**: share of the critical path x the speedup the lever could reach
+   (Amdahl), from the first profile. Check what runs beside a cost before counting it: work that overlaps it (an async
+   unpack, a background compile) refills the gap when it goes. If the obvious levers cannot add up to the target,
+   change *what* is computed, not only how fast.
+   *Why:* a 2x lever on 80 % of the time beats any number of kernel tweaks on the other 20 %, and removing a cost that
+   something else was hiding behind frees almost nothing.
 3. **Climb the lever ladder, biggest rung first.** The first lanes take the top two or three rungs that apply, in
    parallel; micro-optimisation comes last.
    - Don't do the work: skip, cache, snapshot/restore, prewarm, precompute, lazy.
@@ -53,13 +56,24 @@ Discipline without ambition drifts into polishing small wins. Decide what to att
    emulators, VMs or simulators. Off-device numbers are labelled as such.
    *Why:* the device is scarce; agents and emulators are not.
 3. **Short rounds.** One round on the device is a fixed budget (minutes, not hours) from lease to release, at stock
-   settings, with fixed gates. Every gate has a timeout that fits the budget and records a failure without stopping the
-   run; stop and release always run. Experiments ride inside the round as labelled A/B arms. Every change sits behind a
-   switch that defaults to off.
-   *Why:* multi-hour rounds kill iteration speed. Short rounds turn hours into minutes.
+   settings, with fixed gates. Experiments ride inside the round as labelled A/B arms.
+   - One build carries every change behind a switch that defaults to off; arms differ only by switches, so the control
+     runs the same binary.
+   - Each round starts from reset state (caches, restored sessions, leftovers of the last round), and arms interleave
+     (ABBA) so any drift spreads evenly.
+   - A gate passes only on evidence the work itself produces (a sentinel line, a file or counter it writes), read
+     through a side channel; on-screen text is secondary, since it may already be there or be missed under load.
+   - Prove every new gate can both pass and fail once before trusting it.
+   - Every gate has a timeout that fits the budget and records a failure without stopping the run; stop and release
+     always run.
+   *Why:* multi-hour rounds kill iteration speed. A gate that matches stale text, or can never pass, reports nothing for
+   many rounds; accumulated state and a fixed arm order bias whichever arm runs later.
 4. **Measure, then build, then prove.** No change without a measurement that names the bottleneck. Adopt only after an
-   on-device A/B: n ≥ 3, median and p95, a stock control in the same session, and a pinned commit plus artifact hash.
-   *Why:* detector misses, timers that read zero, and two-cause confounds all look like wins until measured.
+   on-device A/B with a stock control in the same session and a pinned commit plus artifact hash. Fix the adoption rule
+   before reading results. n ≥ 3 is a floor: size n to the noise (a p95 needs about 20 runs) and use a rank test on a
+   noisy host. Prove the final combination in one session as well; a switch that won alone can lose next to another.
+   *Why:* detector misses, timers that read zero, two-cause confounds and switches that interact all look like wins
+   until measured.
 5. **Rewrite whatever layer is the bottleneck.** Prefer our own layer over patching vendor bytes, and keep vendor
    artifacts byte-identical behind a hash gate. Patterns that worked:
    - gate syscall traps by argument;
@@ -79,16 +93,21 @@ Discipline without ambition drifts into polishing small wins. Decide what to att
 6. **Never let the device idle.**
    - Give approvals before a run, never during it.
    - A finished lane messages the next lane directly.
-   - When a lane stalls, the lead acts through that lane's own clean stop/release path, then tells it.
+   - Chain each session on the previous one's completion; overlapping starts race for the lease.
+   - When a lane stalls (rate limit, crash), the lead stops it through its own clean stop/release path and tells it,
+     and the integrator keeps the device busy with queued work instead of waiting.
    - A queue that waits for a name nobody writes is a deadlock: make enqueueing automatic.
 7. **Every input is reproducible from the repo.** Each input gets a manifest row (name, hash, size, provenance) plus a
    fetch or build script, with an optional shared cache keyed by hash. Binaries never go into git; secrets live only in
    a secrets store.
-8. **Verify independently before promoting a number.** A separate verifier recomputes from raw logs, with the same start
-   and end points as the baseline. Label every condition: offline, emulator, workaround on, warm vs fresh.
+8. **Verify independently before promoting a number.** A verifier that shares no code with the aggregator (ideally
+   another agent given only the raw logs and the definitions) recomputes it, with the same start and end points as the
+   baseline. Label every condition: offline, emulator, workaround on, warm vs fresh, and any one-time cost moved out
+   of the timed run (a snapshot, a cache build).
 9. **Report honestly.** Correct mistakes at once. Never fake or estimate a device number. Lead with status, then numbers,
    then the next step. Mark every claim **seen** (cite a file, log line or symbol), **inferred**, or **unknown**: a fact
-   you did not find is unknown, not absent. Static reading is not observed execution.
+   you did not find is unknown, not absent. Static reading is not observed execution. A replay, screenshot or video
+   shows the run nearest the median, never the best.
 10. **Turns cost more than bytes.** Batch independent probes into one shell call with labelled sections, cap every output,
    reuse extractions, and stop once each asked item has evidence.
 11. **Budget the swarm.** Many parallel agents burn usage fast. When a limit hits, resume the device lane first.
