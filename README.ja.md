@@ -35,6 +35,45 @@ mkdir -p ~/.claude/skills && cp -R madmax-skill/skills/madmax ~/.claude/skills/
 ```
 プロジェクト単位で使う場合は、`skills/madmax` を `<プロジェクト>/.claude/skills/` に置きます。
 
+## ほかのエージェントツールで使う
+`madmax` は標準的な Agent Skill（`SKILL.md` を含むフォルダ）なので、多くのコーディングエージェントがそのまま読み込めます。skills CLI にツールの id を付けてインストールするか、`skills/madmax` を下の表にあるフォルダのどれかにコピーします：
+```sh
+npx skills add akari-sora/madmax-skill -a <id>      # このプロジェクトだけ
+npx skills add akari-sora/madmax-skill -g -a <id>   # 全プロジェクト
+```
+
+| ツール | `<id>` | プロジェクトのフォルダ | グローバルのフォルダ | 呼び出し方 |
+|---|---|---|---|---|
+| Claude Code | `claude-code` | `.claude/skills/` | `~/.claude/skills/` | `/madmax` |
+| OpenAI Codex CLI | `codex` | `.agents/skills/` \* | `~/.agents/skills/` | `$madmax` |
+| GitHub Copilot | `github-copilot` | `.github/skills/`, `.claude/skills/`, `.agents/skills/` | `~/.copilot/skills/`, `~/.agents/skills/` | 説明文で自動選択 |
+| Gemini CLI | `gemini-cli` | `.gemini/skills/`, `.agents/skills/` | `~/.gemini/skills/`, `~/.agents/skills/` | 説明文で選択（承認が必要） |
+| Google Antigravity (`agy` CLI, App) | `antigravity` | `.agents/skills/` | `~/.gemini/config/skills/`, `~/.agents/skills/` | `/madmax` |
+| Cursor (Grok Build Agents Window) | `cursor` | `.agents/skills/`, `.cursor/skills/` | `~/.agents/skills/`, `~/.cursor/skills/` | `/madmax` |
+| Grok Build terminal (`grok`) | `grok` | `.grok/skills/` | `~/.grok/skills/`, `~/.agents/skills/` | `/madmax` |
+| OpenCode | `opencode` | `.opencode/skills/`, `.claude/skills/`, `.agents/skills/` | `~/.config/opencode/skills/`, `~/.claude/skills/`, `~/.agents/skills/` | `@madmax` |
+| Windsurf | `windsurf` | `.devin/skills/`, `.windsurf/skills/`, `.agents/skills/` | `~/.config/devin/skills/`, `~/.agents/skills/` | `/madmax` |
+| Amp | `amp` | `.agents/skills/`, `.claude/skills/` | `~/.config/agents/skills/`, `~/.agents/skills/`, `~/.claude/skills/` | 説明文で自動選択 |
+| Factory Droid | `droid` | `.factory/skills/`, `.agents/skills/` | `~/.factory/skills/`, `~/.agents/skills/` | `/madmax` |
+| Kiro | `kiro-cli` | `.kiro/skills/` \*\* | `~/.kiro/skills/` | `/madmax` |
+| Roo Code | `roo` | `.roo/skills/`, `.agents/skills/` | `~/.roo/skills/`, `~/.agents/skills/` | 説明文で自動選択 |
+| Cline | 手動でコピー | `.cline/skills/`, `.clinerules/skills/`, `.claude/skills/` | `~/.cline/skills/` | `/madmax` |
+
+依頼がスキルの説明文に合えば（「これを移植して」「max performance」「レーン指示」）、ほとんどのツールは自分で読み込みます。
+
+\* Codex は作業ディレクトリからリポジトリのルートまでの各階層で `.agents/skills/` を探します。説明文だけでは選ばれないことがあるので、`$madmax` と書いてください。
+
+\*\* Kiro CLI 3.7.1 以降は `.agents/skills/` と `~/.agents/skills/` も読みます。
+
+GitHub Copilot のクラウド coding agent はリポジトリから作業するので、プロジェクトへのインストール結果（`.github/skills/` か `.agents/skills/`）をコミットしてください。
+
+### その他のエージェント
+スキル用フォルダはなくても指示ファイル（`AGENTS.md`、`GEMINI.md`、`CLAUDE.md`、ルールファイル）を読むエージェントなら使えます。スキルをリポジトリにコピーし、指示ファイルから参照してください。
+```sh
+mkdir -p .agents/skills && cp -R madmax-skill/skills/madmax .agents/skills/
+printf '\n%s\n' 'For porting, rehosting, emulator or performance work, read `.agents/skills/madmax/SKILL.md` and follow it.' >> AGENTS.md
+```
+
 ## 内容
 - [skills/madmax/SKILL.md](skills/madmax/SKILL.md)：作業の進め方そのものです。理由付きの 11 の運用ルール、絶対に守るルール、レーン指示のテンプレートを収めています。
 - [skills/madmax/REFERENCES.md](skills/madmax/REFERENCES.md)：他の人による MadMax 的な取り組みと、その出典。

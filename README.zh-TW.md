@@ -35,6 +35,45 @@ mkdir -p ~/.claude/skills && cp -R madmax-skill/skills/madmax ~/.claude/skills/
 ```
 只想在單一專案裡用，就把 `skills/madmax` 放進 `<專案>/.claude/skills/`。
 
+## 搭配其他 agent 工具使用
+`madmax` 是標準的 Agent Skill（一個含 `SKILL.md` 的資料夾），大多數程式 agent 都能直接載入。用 skills CLI 加上工具對應的 id 安裝，或把 `skills/madmax` 複製到下表列出的任一資料夾：
+```sh
+npx skills add akari-sora/madmax-skill -a <id>      # 只裝在這個專案
+npx skills add akari-sora/madmax-skill -g -a <id>   # 所有專案
+```
+
+| 工具 | `<id>` | 專案資料夾 | 全域資料夾 | 怎麼叫用 |
+|---|---|---|---|---|
+| Claude Code | `claude-code` | `.claude/skills/` | `~/.claude/skills/` | `/madmax` |
+| OpenAI Codex CLI | `codex` | `.agents/skills/` \* | `~/.agents/skills/` | `$madmax` |
+| GitHub Copilot | `github-copilot` | `.github/skills/`, `.claude/skills/`, `.agents/skills/` | `~/.copilot/skills/`, `~/.agents/skills/` | 依描述自動載入 |
+| Gemini CLI | `gemini-cli` | `.gemini/skills/`, `.agents/skills/` | `~/.gemini/skills/`, `~/.agents/skills/` | 依描述載入，需你同意 |
+| Google Antigravity (`agy` CLI, App) | `antigravity` | `.agents/skills/` | `~/.gemini/config/skills/`, `~/.agents/skills/` | `/madmax` |
+| Cursor (Grok Build Agents Window) | `cursor` | `.agents/skills/`, `.cursor/skills/` | `~/.agents/skills/`, `~/.cursor/skills/` | `/madmax` |
+| Grok Build terminal (`grok`) | `grok` | `.grok/skills/` | `~/.grok/skills/`, `~/.agents/skills/` | `/madmax` |
+| OpenCode | `opencode` | `.opencode/skills/`, `.claude/skills/`, `.agents/skills/` | `~/.config/opencode/skills/`, `~/.claude/skills/`, `~/.agents/skills/` | `@madmax` |
+| Windsurf | `windsurf` | `.devin/skills/`, `.windsurf/skills/`, `.agents/skills/` | `~/.config/devin/skills/`, `~/.agents/skills/` | `/madmax` |
+| Amp | `amp` | `.agents/skills/`, `.claude/skills/` | `~/.config/agents/skills/`, `~/.agents/skills/`, `~/.claude/skills/` | 依描述自動載入 |
+| Factory Droid | `droid` | `.factory/skills/`, `.agents/skills/` | `~/.factory/skills/`, `~/.agents/skills/` | `/madmax` |
+| Kiro | `kiro-cli` | `.kiro/skills/` \*\* | `~/.kiro/skills/` | `/madmax` |
+| Roo Code | `roo` | `.roo/skills/`, `.agents/skills/` | `~/.roo/skills/`, `~/.agents/skills/` | 依描述自動載入 |
+| Cline | 手動複製 | `.cline/skills/`, `.clinerules/skills/`, `.claude/skills/` | `~/.cline/skills/` | `/madmax` |
+
+只要需求符合技能描述（「移植這個」、「max performance」、「分工說明」），大多數工具也會自己載入。
+
+\* Codex 會在工作目錄到 repo 根目錄之間的每一層找 `.agents/skills/`。只靠描述可能不會觸發，請直接寫 `$madmax`。
+
+\*\* Kiro CLI 3.7.1 以後也會讀 `.agents/skills/` 和 `~/.agents/skills/`。
+
+GitHub Copilot 的雲端 coding agent 是從 repo 開工，請把專案安裝的結果（`.github/skills/` 或 `.agents/skills/`）commit 進去。
+
+### 其他 agent
+沒有技能資料夾、但會讀指示檔（`AGENTS.md`、`GEMINI.md`、`CLAUDE.md` 或規則檔）的 agent 也能用：把技能複製進 repo，再在指示檔裡指向它。
+```sh
+mkdir -p .agents/skills && cp -R madmax-skill/skills/madmax .agents/skills/
+printf '\n%s\n' 'For porting, rehosting, emulator or performance work, read `.agents/skills/madmax/SKILL.md` and follow it.' >> AGENTS.md
+```
+
 ## 內容
 - [skills/madmax/SKILL.md](skills/madmax/SKILL.md)：方法本身，包括十一條運作規則（每條附理由）、絕對不能破的規則，以及分工說明範本。
 - [skills/madmax/REFERENCES.md](skills/madmax/REFERENCES.md)：其他人 MadMax 風格的做法與來源。

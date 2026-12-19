@@ -38,6 +38,47 @@ mkdir -p ~/.claude/skills && cp -R madmax-skill/skills/madmax ~/.claude/skills/
 Per project: copy `skills/madmax` into `<project>/.claude/skills/`. Then say "madmax" or "max performance" to an agent, or
 ask it to read the skill.
 
+## Use with other agent harnesses
+`madmax` is a plain Agent Skill (a folder with `SKILL.md`), so most coding agents load it as is. Install it with the
+skills CLI and your harness's id, or copy `skills/madmax` into one of the folders listed for your harness:
+```sh
+npx skills add akari-sora/madmax-skill -a <id>      # this project
+npx skills add akari-sora/madmax-skill -g -a <id>   # every project
+```
+
+| Harness | `<id>` | Project folder | Global folder | Start it |
+|---|---|---|---|---|
+| Claude Code | `claude-code` | `.claude/skills/` | `~/.claude/skills/` | `/madmax` |
+| OpenAI Codex CLI | `codex` | `.agents/skills/` \* | `~/.agents/skills/` | `$madmax` |
+| GitHub Copilot | `github-copilot` | `.github/skills/`, `.claude/skills/`, `.agents/skills/` | `~/.copilot/skills/`, `~/.agents/skills/` | by description |
+| Gemini CLI | `gemini-cli` | `.gemini/skills/`, `.agents/skills/` | `~/.gemini/skills/`, `~/.agents/skills/` | by description, after you approve it |
+| Google Antigravity (`agy` CLI, App) | `antigravity` | `.agents/skills/` | `~/.gemini/config/skills/`, `~/.agents/skills/` | `/madmax` |
+| Cursor (Grok Build Agents Window) | `cursor` | `.agents/skills/`, `.cursor/skills/` | `~/.agents/skills/`, `~/.cursor/skills/` | `/madmax` |
+| Grok Build terminal (`grok`) | `grok` | `.grok/skills/` | `~/.grok/skills/`, `~/.agents/skills/` | `/madmax` |
+| OpenCode | `opencode` | `.opencode/skills/`, `.claude/skills/`, `.agents/skills/` | `~/.config/opencode/skills/`, `~/.claude/skills/`, `~/.agents/skills/` | `@madmax` |
+| Windsurf | `windsurf` | `.devin/skills/`, `.windsurf/skills/`, `.agents/skills/` | `~/.config/devin/skills/`, `~/.agents/skills/` | `/madmax` |
+| Amp | `amp` | `.agents/skills/`, `.claude/skills/` | `~/.config/agents/skills/`, `~/.agents/skills/`, `~/.claude/skills/` | by description |
+| Factory Droid | `droid` | `.factory/skills/`, `.agents/skills/` | `~/.factory/skills/`, `~/.agents/skills/` | `/madmax` |
+| Kiro | `kiro-cli` | `.kiro/skills/` \*\* | `~/.kiro/skills/` | `/madmax` |
+| Roo Code | `roo` | `.roo/skills/`, `.agents/skills/` | `~/.roo/skills/`, `~/.agents/skills/` | by description |
+| Cline | copy by hand | `.cline/skills/`, `.clinerules/skills/`, `.claude/skills/` | `~/.cline/skills/` | `/madmax` |
+
+Most harnesses also load the skill on their own when a request matches its description ("port this", "max performance", "lane brief").
+
+\* Codex scans `.agents/skills/` in every folder from the working directory up to the repository root. It may not pick a skill by its description alone, so mention `$madmax`.
+
+\*\* Kiro CLI 3.7.1 and later also read `.agents/skills/` and `~/.agents/skills/`.
+
+GitHub Copilot's cloud coding agent works from the repository, so commit the project install (`.github/skills/` or `.agents/skills/`).
+
+### Any other agent
+An agent with no skills folder but an instruction file (`AGENTS.md`, `GEMINI.md`, `CLAUDE.md` or a rules file) can still use
+the method: copy the skill into the repository and point to it from that file.
+```sh
+mkdir -p .agents/skills && cp -R madmax-skill/skills/madmax .agents/skills/
+printf '\n%s\n' 'For porting, rehosting, emulator or performance work, read `.agents/skills/madmax/SKILL.md` and follow it.' >> AGENTS.md
+```
+
 ## What is in it
 - [skills/madmax/SKILL.md](skills/madmax/SKILL.md): the method. It covers eleven operating rules, each with its reason, the
   hard rules, and a lane brief template.
