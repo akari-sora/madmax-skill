@@ -15,6 +15,12 @@
 - 任何一层都可以自己重写，但安全底线不动。
 
 ## 安装
+用 [skills CLI](https://skills.sh)（支持 Claude Code、Codex、Cursor、Gemini CLI 等）：
+```sh
+npx skills add akari-sora/madmax-skill          # 交互选择要装给哪些 agent
+npx skills add akari-sora/madmax-skill -g -y    # 所有项目都可用，不询问
+```
+手动安装：
 ```sh
 git clone https://gitlab.com/aa22396584/madmax-skill
 mkdir -p ~/.claude/skills && cp -R madmax-skill/skills/madmax ~/.claude/skills/

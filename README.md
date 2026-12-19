@@ -12,6 +12,12 @@ owns the scarce device and runs short, switch-gated A/B rounds. Every change is 
 Any layer may be rewritten. The safety rules never move.
 
 ## Install
+With the [skills CLI](https://skills.sh) (Claude Code, Codex, Cursor, Gemini CLI and others):
+```sh
+npx skills add akari-sora/madmax-skill          # pick agents interactively
+npx skills add akari-sora/madmax-skill -g -y    # every project, no prompts
+```
+Manual install:
 Claude Code (or any agent that reads `SKILL.md` skills):
 ```sh
 git clone https://gitlab.com/aa22396584/madmax-skill

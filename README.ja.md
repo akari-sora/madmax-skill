@@ -15,6 +15,12 @@
 - どの層も自分たちで書き直してかまいません。ただし安全上の約束事は動かしません。
 
 ## インストール
+[skills CLI](https://skills.sh) を使う場合（Claude Code、Codex、Cursor、Gemini CLI などに対応）：
+```sh
+npx skills add akari-sora/madmax-skill          # 対話形式でエージェントを選ぶ
+npx skills add akari-sora/madmax-skill -g -y    # 全プロジェクトに、確認なしで
+```
+手動インストール：
 ```sh
 git clone https://gitlab.com/aa22396584/madmax-skill
 mkdir -p ~/.claude/skills && cp -R madmax-skill/skills/madmax ~/.claude/skills/

@@ -54,7 +54,10 @@ The mandate widens the engineering choices; it never relaxes the hard rules at t
 8. **Verify independently before promoting a number.** A separate verifier recomputes from raw logs, with the same start
    and end points as the baseline. Label every condition: offline, emulator, workaround on, warm vs fresh.
 9. **Report honestly.** Correct mistakes at once. Never fake or estimate a device number. Lead with status, then numbers,
-   then the next step.
+   then the next step. Mark every claim **seen** (cite a file, log line or symbol), **inferred**, or **unknown**: a fact
+   you did not find is unknown, not absent. Static reading is not observed execution.
+11. **Turns cost more than bytes.** Batch independent probes into one shell call with labelled sections, cap every output,
+   reuse extractions, and stop once each asked item has evidence.
 10. **Budget the swarm.** Many parallel agents burn usage fast. When a limit hits, resume the device lane first.
 
 ## Hard rules (never relaxed)
