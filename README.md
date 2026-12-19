@@ -27,7 +27,7 @@ Per project: copy `skills/madmax` into `<project>/.claude/skills/`. Then say "ma
 ask it to read the skill.
 
 ## What is in it
-- [skills/madmax/SKILL.md](skills/madmax/SKILL.md): the method. It covers ten operating rules, each with its reason, the
+- [skills/madmax/SKILL.md](skills/madmax/SKILL.md): the method. It covers eleven operating rules, each with its reason, the
   hard rules, and a lane brief template.
 - [skills/madmax/REFERENCES.md](skills/madmax/REFERENCES.md): other people's MadMax-style work, with sources.
 

@@ -1,11 +1,14 @@
 # References and lessons
 
-Being compiled from primary sources (project docs, papers, source code). Planned coverage: zpoline, lazypoline, gVisor
-systrap, Termux and termux-x11, twoyi, Waydroid, Winlator, Box64, FEX-Emu, Rosetta 2, WSL1, Darling, Wine/Proton/DXVK,
-Asahi Linux, Firecracker, io_uring, and emulator shader caches.
+Other people's MadMax-style work, read from primary sources (project docs, papers, source code). Every number links to
+its source; anything not confirmed there is marked **unverified**.
 
-## Adopted
-- [leanrea](https://github.com/aicodeking/leanrea): claim marking (seen / inferred / unknown) and "turns cost more than bytes" batching, adopted as rules 9 and 11. leanrea itself is the companion skill for reverse engineering.
-
-## More
-- [references/hackers.md](references/hackers.md): one-person rewrites and other "crazy" projects (rr, muvm, Asahi GPU, tinygrad, Ghostty, Mosh, uv, mold, llamafile, ATL, v86, JSLinux and more), each with its technique, number, source and the rule it teaches.
+- [references/hackers.md](references/hackers.md): one-person rewrites and other "crazy" projects: rr, muvm, the Asahi
+  GPU drivers, tinygrad, Ghostty, Mosh, uv, mold, llamafile, ATL, v86, JSLinux and more.
+- references/platforms.md (in progress): fast syscall interception, Linux and Android inside apps, binary translators,
+  compatibility layers and emulator shader caches.
+- TailRemote (https://github.com/LewisOrton/tailremote): replaced libwebrtc and its HTTP library with purpose-built
+  ones, proved each black-box against the original under seeded identical conditions, and published the harness
+  (https://github.com/LewisOrton/remote-desktop-benchmark).
+- leanrea (https://github.com/aicodeking/leanrea): claim marking (seen / inferred / unknown) and batching probes,
+  adopted as rules 9 and 10.
