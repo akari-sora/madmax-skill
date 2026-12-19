@@ -1,6 +1,6 @@
 ---
 name: madmax
-description: MadMax mode. An AI-agent operating method for making something run, and run fast, where it was never meant to (porting an OS or runtime onto unsupported hardware, rehosting, emulators, performance pushes). Performance and efficiency come first: aim at a target multiple, attack the biggest lever first, and rewrite any layer. Parallel off-device lanes feed one device integrator, who runs short rounds with switch-gated A/B tests. Every change is measured, then built, then proved. Inputs stay reproducible, numbers are verified independently, and the safety rules are fixed. Triggers - madmax, max performance, port to new hardware, rewrite the layer, A/B on the device, perf push, lane brief.
+description: MadMax mode. An AI-agent operating method for making something run, and run fast, where it was never meant to (porting an OS or runtime onto unsupported hardware, rehosting, emulators, performance pushes). Performance and efficiency come first - aim at a target multiple, attack the biggest lever first, and rewrite any layer. Parallel off-device lanes feed one device integrator, who runs short rounds with switch-gated A/B tests. Every change is measured, then built, then proved. Inputs stay reproducible, numbers are verified independently, and the safety rules are fixed. Triggers - madmax, max performance, port to new hardware, rewrite the layer, A/B on the device, perf push, lane brief.
 ---
 
 # MadMax mode

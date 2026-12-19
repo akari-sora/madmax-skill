@@ -14,6 +14,13 @@ for f in $(git ls-files); do
     *) echo "not in allowlist: $f"; bad=1 ;;
   esac
 done
+# The skill's frontmatter must stay strict YAML: an unquoted value containing ": " or " #" breaks strict parsers,
+# such as the skills CLI's, which then installs nothing.
+for f in skills/*/SKILL.md; do
+  if awk 'NR==1{if($0!="---")exit; f=1; next} f&&$0=="---"{exit} f&&match($0,/^[A-Za-z_-]+: /){v=substr($0,RLENGTH+1); if(v !~ /^["\x27]/ && (index(v,": ")||index(v," #"))){print FILENAME": "NR; found=1}} END{exit !found}' "$f"; then
+    echo "frontmatter not strict YAML (quote the value or reword it): $f"; bad=1
+  fi
+done
 deny="${PUBLIC_DENYLIST:-$HOME/.config/public-repo-denylist}"
 if [ -f "$deny" ]; then
   if git ls-files -z | xargs -0 grep -n -i -F -f "$deny" >/dev/null 2>&1; then
