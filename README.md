@@ -80,8 +80,9 @@ printf '\n%s\n' 'For porting, rehosting, emulator or performance work, read `.ag
 ```
 
 ## What is in it
-- [skills/madmax/SKILL.md](skills/madmax/SKILL.md): the method. It covers eleven operating rules, each with its reason, the
-  hard rules, and a lane brief template.
+- [skills/madmax/SKILL.md](skills/madmax/SKILL.md): the method. It opens with "Aim first" (a target multiple, levers ranked by
+  ceiling, the lever ladder, fit-for-purpose acceptance, time-boxed lanes), then eleven operating rules, each with its
+  reason, the hard rules, and a lane brief template.
 - [skills/madmax/REFERENCES.md](skills/madmax/REFERENCES.md): other people's MadMax-style work, with sources.
 
 ## Companion skills

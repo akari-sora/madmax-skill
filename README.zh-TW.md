@@ -75,7 +75,7 @@ printf '\n%s\n' 'For porting, rehosting, emulator or performance work, read `.ag
 ```
 
 ## 內容
-- [skills/madmax/SKILL.md](skills/madmax/SKILL.md)：方法本身，包括十一條運作規則（每條附理由）、絕對不能破的規則，以及分工說明範本。
+- [skills/madmax/SKILL.md](skills/madmax/SKILL.md)：方法本身：先是「先瞄準」（目標倍數、依天花板排序槓桿、槓桿階梯、依用途定驗收、每條 lane 限時），再來是十一條運作規則（每條附理由）、絕對不能破的規則，以及分工說明範本。
 - [skills/madmax/REFERENCES.md](skills/madmax/REFERENCES.md)：其他人 MadMax 風格的做法與來源。
 
 ## 搭配的 skill

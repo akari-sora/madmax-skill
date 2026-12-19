@@ -1,6 +1,6 @@
 ---
 name: madmax
-description: MadMax mode. An AI-agent operating method for making something run, and run fast, where it was never meant to (porting an OS or runtime onto unsupported hardware, rehosting, emulators, performance pushes). Performance and efficiency come first, and any layer may be rewritten. Parallel off-device lanes feed one device integrator, who runs short rounds with switch-gated A/B tests. Every change is measured, then built, then proved. Inputs stay reproducible, numbers are verified independently, and the safety rules are fixed. Triggers - madmax, max performance, port to new hardware, rewrite the layer, A/B on the device, perf push, lane brief.
+description: MadMax mode. An AI-agent operating method for making something run, and run fast, where it was never meant to (porting an OS or runtime onto unsupported hardware, rehosting, emulators, performance pushes). Performance and efficiency come first: aim at a target multiple, attack the biggest lever first, and rewrite any layer. Parallel off-device lanes feed one device integrator, who runs short rounds with switch-gated A/B tests. Every change is measured, then built, then proved. Inputs stay reproducible, numbers are verified independently, and the safety rules are fixed. Triggers - madmax, max performance, port to new hardware, rewrite the layer, A/B on the device, perf push, lane brief.
 ---
 
 # MadMax mode
@@ -14,6 +14,35 @@ The mandate widens the engineering choices; it never relaxes the hard rules at t
    Check: you can name the integration branch, the integrator lane and the current round.
 2. Check who holds each scarce device (lease, queue).
    Check: you know whether it is idle and who is next.
+
+## Aim first (what to attack)
+Discipline without ambition drifts into polishing small wins. Decide what to attack before building anything.
+1. **The target is a multiple on a pinned workload** (e.g. "3x faster cold start", "120 fps at stock settings").
+   Every report names the current multiple against it.
+   *Why:* a run that reports "-10 % per step" for hours looks busy; "1.09x of 3x" shows at once that it is off course.
+2. **Rank levers by their ceiling before building**: share of total time x the speedup the lever could reach (Amdahl),
+   from the first profile. If the obvious levers cannot add up to the target, change *what* is computed, not only how
+   fast.
+   *Why:* a 2x lever on 80 % of the time beats any number of kernel tweaks on the other 20 %.
+3. **Climb the lever ladder, biggest rung first.** The first lanes take the top two or three rungs that apply, in
+   parallel; micro-optimisation comes last.
+   - Don't do the work: skip, cache, snapshot/restore, prewarm, precompute, lazy.
+   - Do less of it: fewer steps or iterations, smaller data or resolution plus upscale, a distilled or smaller model,
+     early exit.
+   - Run it on the right unit: GPU, NPU or matrix unit, int8/fp8, the platform's own fast path or service.
+   - Overlap it: async handoff, pipelining, prewarmed pools.
+   - Micro-optimise: kernels, fusion, syscall paths.
+   *Why:* in real runs the multiples came from the top rungs (an async prewarmed process pool: about 2.5x faster app
+   start; no VM at all for a Linux terminal), while syscall-level tuning moved nothing at the app level, and a diffusion model spent hours
+   on per-step kernels while 2x step-count and precision levers waited.
+4. **Declare the acceptance gate up front, fit for purpose.** Bit-exact only where correctness demands it (file systems,
+   IPC, guest images). For frames, media and generated output, a quality threshold (e.g. PSNR/SSIM or a perceptual
+   metric against the reference, plus a side-by-side look) decides.
+   *Why:* parking a 2x lever because it is not bit-identical is the wrong default when no user could tell.
+5. **Time-box every lane and escalate.** If a lane's gain after a few rounds cannot reach its share of the target, kill
+   it and start the next rung up. When the last few adopted changes together moved the multiple by little while the
+   target is far, the next round must open a higher-rung lane, without waiting to be told.
+   *Why:* the method must correct its own course; a lead should not have to say "be bolder".
 
 ## The operating model (every rule carries its why)
 1. **One scarce device has one integrator.** Only that lane touches the device. Other lanes hand over a commit plus the
@@ -76,7 +105,9 @@ The mandate widens the engineering choices; it never relaxes the hard rules at t
 
 ## Lane brief template
 State:
-- the area and its goal metric;
+- the area, its goal metric, the overall target multiple and this lane's share of it;
+- the lever rung this lane attacks, its estimated ceiling and its time box;
+- the acceptance gate (bit-exact or a declared quality threshold);
 - the facts measured so far, labelled by device;
 - the branch to start from and where to build;
 - the off-device test policy;
@@ -84,7 +115,8 @@ State:
 - the measurement rules;
 - the hard rules.
 
-Reporting: a design point, then each measured result in 3–6 lines with numbers, then a final report covering what
+Reporting: a design point, then each measured result in 3–6 lines with numbers and the current multiple against the
+target, then a final report covering what
 changed, the measured effect, the commits and what's left.
 
 ## Companion skills

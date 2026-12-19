@@ -75,7 +75,7 @@ printf '\n%s\n' 'For porting, rehosting, emulator or performance work, read `.ag
 ```
 
 ## 内容
-- [skills/madmax/SKILL.md](skills/madmax/SKILL.md)：作業の進め方そのものです。理由付きの 11 の運用ルール、絶対に守るルール、レーン指示のテンプレートを収めています。
+- [skills/madmax/SKILL.md](skills/madmax/SKILL.md)：作業の進め方そのものです。冒頭の「まず狙いを定める」（目標倍率、上限で並べたレバー、レバーの梯子、用途に合った受け入れ基準、レーンの時間制限）に続き、理由付きの 11 の運用ルール、絶対に守るルール、レーン指示のテンプレートを収めています。
 - [skills/madmax/REFERENCES.md](skills/madmax/REFERENCES.md)：他の人による MadMax 的な取り組みと、その出典。
 
 ## 併用するスキル
