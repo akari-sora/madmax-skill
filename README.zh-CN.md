@@ -12,6 +12,8 @@
 
 **真实跑过，不是示意图。** 在 Mac mini（Apple M6）上用 v86 模拟器运行 x86 Linux，从进程启动到在客户机里跑完 Lua，快了 4.04 倍（2.43 秒 → 0.60 秒，各 25 次的中位数，输出完全相同）。测了五个候选改动，留下一个：不重新启动，直接恢复已保存的状态。脚本、原始日志、收据和验证程序都在 [showcase/](showcase/README.md)。
 
+微调启动：最好也只有 1.06 倍（未采纳）。爬到杠杆阶梯最上层（干脆不做：恢复快照）：4.04 倍。
+
 `madmax` 是一份 agent skill，教的是做事的方法，不是代码库。适用于：把操作系统或运行环境移植到不受支持的硬件、在别的平台上重新承载（rehost）、模拟器、性能冲刺。
 
 运作方式：
@@ -37,9 +39,9 @@ mkdir -p ~/.claude/skills && cp -R madmax-skill/skills/madmax ~/.claude/skills/
 ```
 只想在某个项目里用，就把 `skills/madmax` 放进 `<项目>/.claude/skills/`。
 
-![终端录屏：用 npx skills add 安装、用 grep 从装好的文件列出十一条运作规则，再用 claude -p 为一个虚构的移植项目写工作说明](assets/demo.svg)
+![终端录屏：用 npx skills add 安装、用 grep 从装好的文件列出“先瞄准”各步和十一条运作规则，再用 claude -p 为一个虚构的移植项目先瞄准、再写第一份工作说明](assets/demo.svg)
 
-在干净的目录里实际运行：命令由脚本输入、真实执行，只调整了时间（缩短等待、加了阅读停顿）。先用 skills CLI 安装，再从装好的文件列出十一条运作规则，最后让 Claude Code（`claude -p`，Haiku）为一个虚构的移植项目写工作说明：让复古主机模拟器在单板计算机上全速运行。录屏原始文件：[assets/demo.cast](assets/demo.cast)（asciicast v2）。
+在干净的目录里实际运行：命令由脚本输入、真实执行，只调整了时间（缩短等待、加了阅读停顿）。先用 skills CLI 安装，再从装好的文件列出“先瞄准”各步和十一条运作规则，最后让 Claude Code（`claude -p`，Haiku）为一个虚构的移植项目先瞄准、再写第一份工作说明：让复古主机模拟器在单板计算机上全速运行。录屏原始文件：[assets/demo.cast](assets/demo.cast)（asciicast v2）。
 
 ## 搭配其他 agent 工具使用
 `madmax` 是标准的 Agent Skill（一个含 `SKILL.md` 的文件夹），大多数编程 agent 都能直接加载。用 skills CLI 加上工具对应的 id 安装，或把 `skills/madmax` 复制到下表列出的任一文件夹：

@@ -15,6 +15,9 @@ Lua result 4.04× sooner: 2.43 s → 0.60 s, the median of 25 runs per arm, with
 were measured and one survived: restoring a saved state instead of booting. Scripts, raw logs, receipts and the
 verifier are in [showcase/](showcase/README.md).
 
+Micro-tuning the boot: best 1.06× (not adopted). Climbing the ladder to its top rung (don't do the work: restore a
+snapshot): 4.04×.
+
 `madmax` is an agent skill: an operating method, not a library. It is for porting an OS or runtime onto unsupported
 hardware, rehosting, emulators and performance pushes. Many agents work in parallel off the device, and one integrator
 owns the scarce device and runs short, switch-gated A/B rounds. Every change is measured, then built, then proved.
@@ -39,12 +42,12 @@ mkdir -p ~/.claude/skills && cp -R madmax-skill/skills/madmax ~/.claude/skills/
 Per project: copy `skills/madmax` into `<project>/.claude/skills/`. Then say "madmax" or "max performance" to an agent, or
 ask it to read the skill.
 
-![Terminal recording: npx skills add installs the skill, grep lists its eleven operating rules from the installed copy, then claude -p writes a lane brief for a made-up port](assets/demo.svg)
+![Terminal recording: npx skills add installs the skill, grep lists the Aim-first steps and the eleven operating rules from the installed copy, then claude -p aims a made-up port and writes its first lane brief](assets/demo.svg)
 
 A real run in a clean directory: a script typed the commands and they really ran; only the timing is edited (waits
 shortened, reading pauses added). It installs the skill with the skills CLI, lists the
-eleven operating rules from the installed copy, then asks Claude Code (`claude -p`, Haiku) for a lane brief for a
-made-up port: a retro console emulator at full speed on a single-board computer. Recording:
+Aim-first steps and the eleven operating rules from the installed copy, then asks Claude Code (`claude -p`, Haiku) to
+aim a made-up port and write its first lane brief: a retro console emulator at full speed on a single-board computer. Recording:
 [assets/demo.cast](assets/demo.cast) (asciicast v2).
 
 ## Use with other agent harnesses

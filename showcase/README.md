@@ -11,6 +11,9 @@ The win comes from not booting: the MadMax arm restores a v86 saved state taken 
 that state costs one cold boot, once, outside the timed run. No change that makes the boot itself faster survived the
 rule in the final session.
 
+Micro-tuning the boot: best 1.06× (not adopted). Climbing the ladder to its top rung (don't do the work: restore a
+snapshot): 4.04×.
+
 ## What ran
 - **Target:** v86 0.5.494, an x86 emulator compiled to WebAssembly, running under Node 26. The guest is the
   Buildroot Linux 6.8 (i686) image that v86's own examples boot.
