@@ -83,6 +83,9 @@ State:
 Reporting: a design point, then each measured result in 3–6 lines with numbers, then a final report covering what
 changed, the measured effect, the commits and what's left.
 
+## Companion skills
+- **Reverse engineering:** [leanrea](https://github.com/aicodeking/leanrea) (MIT). It routes by file type, gives a batched one-call recon per target and lists the traps. Install it next to this skill (`npx skills add aicodeking/leanrea`) instead of copying it here, so it stays current.
+
 ## References
 See [REFERENCES.md](REFERENCES.md): other people's MadMax-style work, from fast syscall interception and Linux-on-phone
 to binary translators, compatibility layers and emulator shader caches.

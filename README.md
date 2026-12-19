@@ -31,5 +31,8 @@ ask it to read the skill.
   hard rules, and a lane brief template.
 - [skills/madmax/REFERENCES.md](skills/madmax/REFERENCES.md): other people's MadMax-style work, with sources.
 
+## Companion skills
+- [leanrea](https://github.com/aicodeking/leanrea) for reverse engineering: `npx skills add aicodeking/leanrea`.
+
 ## License
 MIT

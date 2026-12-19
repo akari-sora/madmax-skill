@@ -31,5 +31,8 @@ mkdir -p ~/.claude/skills && cp -R madmax-skill/skills/madmax ~/.claude/skills/
 - [skills/madmax/SKILL.md](skills/madmax/SKILL.md)：方法本身，包括十條運作規則（每條附理由）、絕對不能破的規則，以及分工說明範本。
 - [skills/madmax/REFERENCES.md](skills/madmax/REFERENCES.md)：其他人 MadMax 風格的做法與來源。
 
+## 搭配的 skill
+- 逆向工程用 [leanrea](https://github.com/aicodeking/leanrea)：`npx skills add aicodeking/leanrea`。
+
 ## 授權
 MIT

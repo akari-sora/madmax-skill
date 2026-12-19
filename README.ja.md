@@ -31,5 +31,8 @@ mkdir -p ~/.claude/skills && cp -R madmax-skill/skills/madmax ~/.claude/skills/
 - [skills/madmax/SKILL.md](skills/madmax/SKILL.md)：作業の進め方そのものです。理由付きの 10 の運用ルール、絶対に守るルール、レーン指示のテンプレートを収めています。
 - [skills/madmax/REFERENCES.md](skills/madmax/REFERENCES.md)：他の人による MadMax 的な取り組みと、その出典。
 
+## 併用するスキル
+- リバースエンジニアリングには [leanrea](https://github.com/aicodeking/leanrea)：`npx skills add aicodeking/leanrea`。
+
 ## ライセンス
 MIT
