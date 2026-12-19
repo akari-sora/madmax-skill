@@ -19,7 +19,7 @@
 ## 実際に動かした様子
 ![ターミナルの録画：npx skills add でインストールし、インストールされたファイルから grep で 11 の運用ルールを表示し、claude -p で架空の移植案件のレーン指示を書かせる](assets/demo.svg)
 
-クリーンなディレクトリでの実際の実行で、待ち時間だけを短縮しています。skills CLI でインストールし、インストールされたファイルから 11 の運用ルールを表示したあと、Claude Code（`claude -p`、Haiku）に架空の移植案件のレーン指示を書かせています。案件は、レトロゲーム機のエミュレータをシングルボードコンピュータで全速で動かすことです。録画の元データ：[assets/demo.cast](assets/demo.cast)（asciicast v2）。
+クリーンなディレクトリでの実際の実行です。コマンドはスクリプトで入力して実際に実行しており、手を加えたのは時間だけです（待ち時間の短縮と、読むための間）。skills CLI でインストールし、インストールされたファイルから 11 の運用ルールを表示したあと、Claude Code（`claude -p`、Haiku）に架空の移植案件のレーン指示を書かせています。案件は、レトロゲーム機のエミュレータをシングルボードコンピュータで全速で動かすことです。録画の元データ：[assets/demo.cast](assets/demo.cast)（asciicast v2）。
 
 ## インストール
 [skills CLI](https://skills.sh) を使う場合（Claude Code、Codex、Cursor、Gemini CLI などに対応）：

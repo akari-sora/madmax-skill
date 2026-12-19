@@ -16,7 +16,8 @@ Any layer may be rewritten. The safety rules never move.
 ## See it run
 ![Terminal recording: npx skills add installs the skill, grep lists its eleven operating rules from the installed copy, then claude -p writes a lane brief for a made-up port](assets/demo.svg)
 
-A real run in a clean directory; only the waits are shortened. It installs the skill with the skills CLI, lists the
+A real run in a clean directory: a script typed the commands and they really ran; only the timing is edited (waits
+shortened, reading pauses added). It installs the skill with the skills CLI, lists the
 eleven operating rules from the installed copy, then asks Claude Code (`claude -p`, Haiku) for a lane brief for a
 made-up port: a retro console emulator at full speed on a single-board computer. Recording:
 [assets/demo.cast](assets/demo.cast) (asciicast v2).

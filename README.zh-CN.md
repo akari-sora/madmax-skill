@@ -19,7 +19,7 @@
 ## 实际跑一遍
 ![终端录屏：用 npx skills add 安装、用 grep 从装好的文件列出十一条运作规则，再用 claude -p 为一个虚构的移植项目写工作说明](assets/demo.svg)
 
-在干净的目录里实际运行，只缩短了等待时间。先用 skills CLI 安装，再从装好的文件列出十一条运作规则，最后让 Claude Code（`claude -p`，Haiku）为一个虚构的移植项目写工作说明：让复古主机模拟器在单板计算机上全速运行。录屏原始文件：[assets/demo.cast](assets/demo.cast)（asciicast v2）。
+在干净的目录里实际运行：命令由脚本输入、真实执行，只调整了时间（缩短等待、加了阅读停顿）。先用 skills CLI 安装，再从装好的文件列出十一条运作规则，最后让 Claude Code（`claude -p`，Haiku）为一个虚构的移植项目写工作说明：让复古主机模拟器在单板计算机上全速运行。录屏原始文件：[assets/demo.cast](assets/demo.cast)（asciicast v2）。
 
 ## 安装
 用 [skills CLI](https://skills.sh)（支持 Claude Code、Codex、Cursor、Gemini CLI 等）：
