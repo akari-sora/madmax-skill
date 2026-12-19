@@ -25,8 +25,8 @@
 
   <rect x="0.5" y="0.5" width="999" height="599" rx="14" fill="#0f1419" stroke="#263040"/>
 
-  <text class="sans title" x="32" y="48">MadMax mode</text>
-  <text class="sans sub" x="32" y="72">Make it run, and run fast, where it was never meant to.</text>
+  <text class="sans title" x="32" y="48">The operating model</text>
+  <text class="sans sub" x="32" y="72">Many lanes work off the device; one integrator owns it. Nothing is adopted unproved.</text>
 
   <text class="sans h" x="32" y="102">OFF THE DEVICE · IN PARALLEL</text>
   <text class="sans h" x="380" y="102">ON THE DEVICE · ONE LANE ONLY</text>
