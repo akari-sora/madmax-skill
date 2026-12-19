@@ -23,43 +23,46 @@ snapshot): 4.04×.
 - **Stock:** v86's published serial example (`examples/serial.html`) and its kernel command line, cold boot.
 
 ## Measure, then build, then prove
-1. **Measure.** [diag.mjs](diag.mjs) boots with kernel timestamps and `initcall_debug` and reads `dmesg` back from
-   the guest ([raw/](raw)). In the stock boot, `pty_init` took 763 ms registering 256 legacy PTY pairs. With legacy
-   PTYs off and the unpack made synchronous, the built-in initramfs unpack (`populate_rootfs`) took 1041 ms. Shrinking
-   it would mean rebuilding the upstream image, so the biggest lever was not booting at all.
-2. **Build.** Each candidate change is a switch that defaults to off. The rule was fixed before any round result was
-   read: adopt when the median improves by at least 3 %, the Mann–Whitney U test gives p < 0.01, p95 does not get
-   worse, and the output hash equals the control's.
+### Measure
+[diag.mjs](diag.mjs) boots with kernel timestamps and `initcall_debug` and reads `dmesg` back from
+the guest ([raw/](raw)). In the stock boot, `pty_init` took 763 ms registering 256 legacy PTY pairs. With legacy
+PTYs off and the unpack made synchronous, the built-in initramfs unpack (`populate_rootfs`) took 1041 ms. Shrinking
+it would mean rebuilding the upstream image, so the biggest lever was not booting at all.
+### Build
+Each candidate change is a switch that defaults to off. The rule was fixed before any round result was
+read: adopt when the median improves by at least 3 %, the Mann–Whitney U test gives p < 0.01, p95 does not get
+worse, and the output hash equals the control's.
 
-   | Round | Comparison (25 runs per arm; round 1: 20) | Result | Verdict |
-   |---|---|---|---|
-   | 1 | kernel `pty.legacy_count=0` vs stock | 5.8 % faster, p = 0.064 | rejected |
-   | 1 | kernel `quiet` vs stock | 3.9 % faster, p = 0.041 | rejected |
-   | 1 | V8 `--wasm-lazy-compilation` vs stock | 3.5 % faster, p = 0.21 | rejected |
-   | 1 | V8 `--liftoff-only` vs stock | 6.4 % faster, p = 0.0006 | passed |
-   | 1 | restore a saved state vs stock | 4.12×, p = 7e-8 | passed |
-   | 2 | ladder: stock, + liftoff, + restore | 1.06×, then 3.97× | passed |
-   | 3 | restore + liftoff vs restore alone | 10.2 % slower, p = 2e-7 | rejected |
-   | 4 | final session: liftoff vs stock | 1.06×, p = 0.081 | rejected |
-   | 4 | **final session: restore vs stock** | **4.04×, p = 1.4e-9** | **adopted** |
+| Round | Comparison (25 runs per arm; round 1: 20) | Result | Verdict |
+|---|---|---|---|
+| 1 | kernel `pty.legacy_count=0` vs stock | 5.8 % faster, p = 0.064 | rejected |
+| 1 | kernel `quiet` vs stock | 3.9 % faster, p = 0.041 | rejected |
+| 1 | V8 `--wasm-lazy-compilation` vs stock | 3.5 % faster, p = 0.21 | rejected |
+| 1 | V8 `--liftoff-only` vs stock | 6.4 % faster, p = 0.0006 | passed |
+| 1 | restore a saved state vs stock | 4.12×, p = 7e-8 | passed |
+| 2 | ladder: stock, + liftoff, + restore | 1.06×, then 3.97× | passed |
+| 3 | restore + liftoff vs restore alone | 10.2 % slower, p = 2e-7 | rejected |
+| 4 | final session: liftoff vs stock | 1.06×, p = 0.081 | rejected |
+| 4 | **final session: restore vs stock** | **4.04×, p = 1.4e-9** | **adopted** |
 
-   The tty lane is real in the kernel log, where `pty_init` fell from 763 ms to 0.75 ms. But the async initramfs
-   unpack filled the gap, and end to end it did not clear the bar. The liftoff lane helped a cold boot under heavy load.
-   It missed the bar in the final session and made the restore path slower, so it is not in the final configuration.
-3. **Prove.** Final session, one interleaved session with 25 runs per arm ([raw/round4.jsonl](raw/round4.jsonl)):
+The tty lane is real in the kernel log, where `pty_init` fell from 763 ms to 0.75 ms. But the async initramfs
+unpack filled the gap, and end to end it did not clear the bar. The liftoff lane helped a cold boot under heavy load.
+It missed the bar in the final session and made the restore path slower, so it is not in the final configuration.
+### Prove
+Final session, one interleaved session with 25 runs per arm ([raw/round4.jsonl](raw/round4.jsonl)):
 
-   | Arm | Median | p95 | vs stock |
-   |---|---|---|---|
-   | stock (cold boot) | 2434 ms | 2836 ms | |
-   | + `--liftoff-only` | 2297 ms | 2670 ms | 1.06×, p = 0.081 |
-   | **restore (the MadMax arm)** | **602 ms** | **793 ms** | **4.04×, p = 1.4e-9** |
-   | restore + `--liftoff-only` | 618 ms | 729 ms | 3.94× |
+| Arm | Median | p95 | vs stock |
+|---|---|---|---|
+| stock (cold boot) | 2434 ms | 2836 ms | |
+| + `--liftoff-only` | 2297 ms | 2670 ms | 1.06×, p = 0.081 |
+| **restore (the MadMax arm)** | **602 ms** | **793 ms** | **4.04×, p = 1.4e-9** |
+| restore + `--liftoff-only` | 618 ms | 729 ms | 3.94× |
 
-   [verify.py](verify.py) is separate code that recomputes n, median, quartiles, p95, speedup and the p < 0.01 decision
-   from the raw lines of every round ([raw/verify-round*.txt](raw)). A second agent, given only `raw/round4.jsonl` and
-   the definitions, wrote its own code and got the same numbers ([raw/independent-recompute.txt](raw/independent-recompute.txt)).
-   [receipts/](receipts) has a receipt per lane that passed and one for the rejected lanes. Each lists the input, harness
-   and log hashes, the medians, p95 and the output hash.
+[verify.py](verify.py) is separate code that recomputes n, median, quartiles, p95, speedup and the p < 0.01 decision
+from the raw lines of every round ([raw/verify-round*.txt](raw)). A second agent, given only `raw/round4.jsonl` and
+the definitions, wrote its own code and got the same numbers ([raw/independent-recompute.txt](raw/independent-recompute.txt)).
+[receipts/](receipts) has a receipt per lane that passed and one for the rejected lanes. Each lists the input, harness
+and log hashes, the medians, p95 and the output hash.
 
 The restore lane skips the boot rather than making it faster. It has the same start point and end point as stock and
 prints the same output, and the README and the race label it that way. [mkstate.mjs](mkstate.mjs) builds the state
