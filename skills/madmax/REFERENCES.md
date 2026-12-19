@@ -5,8 +5,9 @@ its source; anything not confirmed there is marked **unverified**.
 
 - [references/hackers.md](references/hackers.md): one-person rewrites and other "crazy" projects: rr, muvm, the Asahi
   GPU drivers, tinygrad, Ghostty, Mosh, uv, mold, llamafile, ATL, v86, JSLinux and more.
-- references/platforms.md (in progress): fast syscall interception, Linux and Android inside apps, binary translators,
-  compatibility layers and emulator shader caches.
+- [references/platforms.md](references/platforms.md): fast syscall interception and translation layers (WSL, Darling,
+  io_uring, unikernels), binary translators (Rosetta 2, Box64, FEX, QEMU, CheerpX), Linux and Android inside apps, GPU
+  paths and shader-stutter fixes (DXVK, Fossilize, Dolphin, RPCS3), and method (Asahi, Mesa CI, Firecracker, TailRemote).
 - TailRemote (https://github.com/LewisOrton/tailremote): replaced libwebrtc and its HTTP library with purpose-built
   ones, proved each black-box against the original under seeded identical conditions, and published the harness
   (https://github.com/LewisOrton/remote-desktop-benchmark).
