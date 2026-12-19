@@ -97,6 +97,9 @@ Discipline without ambition drifts into polishing small wins. Decide what to att
    - When a lane stalls (rate limit, crash), the lead stops it through its own clean stop/release path and tells it,
      and the integrator keeps the device busy with queued work instead of waiting.
    - A queue that waits for a name nobody writes is a deadlock: make enqueueing automatic.
+   - The lead acts, not relays. If the device has been idle for more than one round's budget, the lead starts the next
+     queued session itself on the current base, then hands the device back. Waiting for a lane to read its inbox is
+     the most expensive state there is.
 7. **Every input is reproducible from the repo.** Each input gets a manifest row (name, hash, size, provenance) plus a
    fetch or build script, with an optional shared cache keyed by hash. Binaries never go into git; secrets live only in
    a secrets store.
@@ -111,6 +114,12 @@ Discipline without ambition drifts into polishing small wins. Decide what to att
 10. **Turns cost more than bytes.** Batch independent probes into one shell call with labelled sections, cap every output,
    reuse extractions, and stop once each asked item has evidence.
 11. **Budget the swarm.** Many parallel agents burn usage fast. When a limit hits, resume the device lane first.
+    - Two leads are one too many. When a second session resumes the same work, one leads and the other hands over
+      through a single written state file (base branch, targets, rules, results, open items, owners) plus an inbox
+      folder for handoffs. Never rely on cross-session messages being read.
+    - Before taking over, sweep every worktree for uncommitted work, commit it to a WIP branch and push it.
+    - Off-device emulators: give each lane its own port and adb server, and check the instance name before every
+      command. A port clash can silently route one lane's commands into another lane's emulator.
 
 ## Hard rules (never relaxed)
 - Do not circumvent DRM, anti-tamper, licensing or other protection mechanisms. A protected component that refuses the
