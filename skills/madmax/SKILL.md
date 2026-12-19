@@ -48,9 +48,11 @@ Discipline without ambition drifts into polishing small wins. Decide what to att
      purpose-built one behind the same interface (a terminal page instead of a general web terminal, a C stack instead
      of a framework), written straight against the OS's lowest stable API with no framework, and proved black-box
      against the original. Size and latency are headline numbers, and the harness is published with the raw data.
-   - Default to building it: when nothing suitable exists, or what exists is heavy for this job, build our own
-     high-performance version without hesitation. Keep an inventory of every component on the critical path (stock /
-     heavy / ours) and treat each stock or heavy entry as a candidate until a measurement clears it.
+   - Default to building it, everywhere: when nothing suitable exists, or what exists is heavy for this job, build our
+     own high-performance version without hesitation. This covers every place, not only the product's critical path:
+     the device runtime, the test harness, device control, builds, input transfer, verification and the agents' own
+     coordination. Keep one inventory of every component (stock / heavy / ours, with its measured cost) and treat each
+     stock or heavy entry as a candidate until a measurement clears it.
    - Take the platform's own fast path before building one: the process-creation path its own browser uses (a
      preloaded app zygote instead of a cold app process per worker), its hardware codecs, its existing tunnels.
    - Do less of it: fewer steps or iterations, smaller data or resolution plus upscale, a distilled or smaller model,
