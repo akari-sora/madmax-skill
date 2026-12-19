@@ -43,6 +43,10 @@ The mandate widens the engineering choices; it never relaxes the hard rules at t
    - present a frame before the guest compositor's deadline;
    - hand processes off from a pre-warmed pool;
    - mirror guest scheduling onto host priorities.
+   - replace a heavyweight dependency with a purpose-built one, proved black-box against the original under the same
+     seeded conditions (TailRemote: its C WebRTC stack vs libwebrtc, p99 11.7 vs 87.3 ms at 1440p120, 0.49 vs 12.1 MB);
+   - reuse what the platform already ships instead of bundling it (the browser's hardware decoder, an existing
+     encrypted tunnel, the vendor app's own compositor bridge).
 6. **Never let the device idle.**
    - Give approvals before a run, never during it.
    - A finished lane messages the next lane directly.
