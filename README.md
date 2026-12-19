@@ -15,7 +15,7 @@ Lua result 4.04× sooner: 2.43 s → 0.60 s, the median of 25 runs per arm, with
 were measured and one survived: restoring a saved state instead of booting. Scripts, raw logs, receipts and the
 verifier are in [showcase/](showcase/README.md).
 
-Micro-tuning the boot: best 1.06× (not adopted). Climbing the ladder to its top rung (don't do the work: restore a
+Micro-tuning the boot: best 1.06× in the final session (not adopted). Climbing the ladder to its top rung (don't do the work: restore a
 snapshot): 4.04×.
 
 `madmax` is an agent skill: an operating method, not a library. It is for porting an OS or runtime onto unsupported

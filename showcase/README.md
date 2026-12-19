@@ -11,7 +11,7 @@ The win comes from not booting: the MadMax arm restores a v86 saved state taken 
 that state costs one cold boot, once, outside the timed run. No change that makes the boot itself faster survived the
 rule in the final session.
 
-Micro-tuning the boot: best 1.06× (not adopted). Climbing the ladder to its top rung (don't do the work: restore a
+Micro-tuning the boot: best 1.06× in the final session (not adopted). Climbing the ladder to its top rung (don't do the work: restore a
 snapshot): 4.04×.
 
 ## What ran
