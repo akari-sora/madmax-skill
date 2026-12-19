@@ -2,7 +2,7 @@
 
 **給 AI 程式 agent 用的「MadMax 模式」：讓東西在原本不該能跑的地方跑起來，而且跑得快。**
 
-[English](README.md) · [繁體中文](README.zh-TW.md)
+[English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 正本 repo：https://gitlab.com/aa22396584/madmax-skill（GitHub 是鏡像）
 
@@ -20,6 +20,10 @@ git clone https://gitlab.com/aa22396584/madmax-skill
 mkdir -p ~/.claude/skills && cp -R madmax-skill/skills/madmax ~/.claude/skills/
 ```
 只想在單一專案裡用，就把 `skills/madmax` 放進 `<專案>/.claude/skills/`。
+
+## 內容
+- [skills/madmax/SKILL.md](skills/madmax/SKILL.md)：方法本身，包括十條運作規則（每條附理由）、絕對不能破的規則，以及分工說明範本。
+- [skills/madmax/REFERENCES.md](skills/madmax/REFERENCES.md)：其他人 MadMax 風格的做法與來源。
 
 ## 授權
 MIT

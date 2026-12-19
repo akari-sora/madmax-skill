@@ -2,7 +2,7 @@
 
 **MadMax mode for AI coding agents: make something run, and run fast, where it was never meant to.**
 
-[English](README.md) · [繁體中文](README.zh-TW.md)
+[English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 Canonical repository: https://gitlab.com/aa22396584/madmax-skill (GitHub is a mirror)
 
