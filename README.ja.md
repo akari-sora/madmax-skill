@@ -90,6 +90,7 @@ printf '\n%s\n' 'For porting, rehosting, emulator or performance work, read `.ag
 - [skills/madmax/references/device-swarm.md](skills/madmax/references/device-swarm.md)：多数のエージェントで 1 台の希少なデバイスを回す方法：統合担当は 1 人、デバイス外のレーン、短いラウンド、連鎖させるセッション、リースとキュー、リードは 1 人とその引き継ぎ。
 - [skills/madmax/REFERENCES.md](skills/madmax/REFERENCES.md)：他の人による MadMax 的な取り組みと、その出典。
 - [showcase/](showcase/README.md)：冒頭の実際の実行。スクリプト、生ログ、レシート、検証プログラム付き。
+- [showcase/minimax-h3-m6.md](showcase/minimax-h3-m6.md)：2 つ目の実際の実行。Apple M6 上の MiniMax H3 映像＋音声生成、443 秒 → 113 秒（3.9 倍）、独立検証済み。
 
 ## 併用するスキル
 - リバースエンジニアリングには [leanrea](https://github.com/aicodeking/leanrea)：`npx skills add aicodeking/leanrea`。

@@ -1,5 +1,7 @@
 # Showcase: a real MadMax run on public software
 
+Second showcase: [MiniMax H3 video + audio generation on an Apple M6, 3.9x, verified](minimax-h3-m6.md).
+
 **Result:** on a Mac mini (Apple M6, 24 GB), the time from process start to a Lua result inside x86 Linux,
 emulated by [v86](https://github.com/copy/v86), went from **2.43 s to 0.60 s (4.04×)**. That is the median of 25
 interleaved runs per arm in one final session, and every run printed the same output (sha256 `6731ebb2…`). A separate

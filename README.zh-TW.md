@@ -90,6 +90,7 @@ printf '\n%s\n' 'For porting, rehosting, emulator or performance work, read `.ag
 - [skills/madmax/references/device-swarm.md](skills/madmax/references/device-swarm.md)：多個 agent 共用一台稀缺裝置的做法：一個整合者、裝置以外的工作線、短回合、一個接一個串起來的測試階段、租用與排隊，以及只有一個主導者和交接方式。
 - [skills/madmax/REFERENCES.md](skills/madmax/REFERENCES.md)：其他人 MadMax 風格的做法與來源。
 - [showcase/](showcase/README.md)：最上面那次真實執行，附腳本、原始紀錄、收據和驗證程式。
+- [showcase/minimax-h3-m6.md](showcase/minimax-h3-m6.md)：第二次真實執行，Apple M6 上的 MiniMax H3 影音生成，443 秒 → 113 秒（3.9 倍），經獨立驗證。
 
 ## 搭配的 skill
 - 逆向工程用 [leanrea](https://github.com/aicodeking/leanrea)：`npx skills add aicodeking/leanrea`。

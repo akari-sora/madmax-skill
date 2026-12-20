@@ -110,6 +110,7 @@ printf '\n%s\n' 'For porting, rehosting, emulator or performance work, read `.ag
   device: one integrator, off-device lanes, short rounds, chained sessions, lease and queue, one lead and its handover.
 - [skills/madmax/REFERENCES.md](skills/madmax/REFERENCES.md): other people's MadMax-style work, with sources.
 - [showcase/](showcase/README.md): the real run shown at the top, with its scripts, raw logs, receipts and verifier.
+- [showcase/minimax-h3-m6.md](showcase/minimax-h3-m6.md): a second real run, MiniMax H3 video + audio generation on an Apple M6, 443 s to 113 s (3.9x), verified.
 
 ## Companion skills
 - [leanrea](https://github.com/aicodeking/leanrea) for reverse engineering: `npx skills add aicodeking/leanrea`.
