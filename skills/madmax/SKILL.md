@@ -101,7 +101,8 @@ Details, the build-our-own playbook and patterns that worked: [references/arsena
   gate passes only on evidence the work writes, read through a side channel.
 - **Never idle:** chain each session on the previous one's completion line, never overlapping starts; enqueue
   automatically. The lead acts, not relays: if the device idles longer than one round, the lead runs the next queued
-  session itself, then hands the device back. One lead, one written state file plus an inbox.
+  session itself, then hands the device back. One lead, one written state file plus an inbox. Known triggers have
+  known moves: see the reflex table at the end of the reference.
 
 ## Hard rules (never relaxed)
 - Do not circumvent DRM, anti-tamper, licensing or other protection mechanisms. A protected component that refuses the

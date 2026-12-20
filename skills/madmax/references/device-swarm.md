@@ -69,3 +69,22 @@ many rounds; accumulated state and a fixed arm order bias whichever arm runs lat
 - **Takeover sweep.** Before taking over, sweep every worktree for uncommitted work, commit it to a WIP branch and push
   it; also sweep non-git working folders, the stopped lanes' transcripts, and any callbacks other sessions owe the
   retired lead.
+
+## Reflexes (trigger → act at once, no asking)
+The owner's phrasing: when anything doesn't fit, react immediately with the known move instead of asking.
+
+| Trigger | Reflex |
+|---|---|
+| A component is too slow, too heavy or doesn't fit | Build a minimal version of our own behind a default-off switch, prove it off-device, then A/B it on the device. |
+| A number looks wrong, or two arms trade off against each other | Find the mechanism first (queues, ordering, slot or attach logs, traces); sweep knobs last. A trade-off that no knob separates is usually a shared queue. |
+| The device has idled for longer than one round | The lead queues and starts the next session itself. |
+| A lane hands over a commit | Merge it, run the tests, push, rebuild, and queue an arm for it. Don't just pass the message on. |
+| A lane dies (rate limit, crash) | Resume it with a message that restates its task and deadline. |
+| Two lanes edit the same function | Name one owner per function. Whoever merges second adds the interplay guard, and the other lane reviews it. |
+| A queued session script needs a change | Kill its exact PID, remove the empty session directory, rewrite the script and relaunch it. Never edit a running script in place. |
+| A session could die on bad input | Arm names carry no digits when the script strips a trailing run number. Fast-fail: a round shorter than its floor, or a usage message, releases the lease and stops the chain. |
+| Diagnostic tracing would load the measured process | Trace in diagnostic sessions only; headline numbers come from untraced rounds. |
+| The device drops off the bus and nobody is on site | Hold the lease and leave a waiter that cleans up and releases it when the device returns. Queue the next session behind that waiter, and move every lane off-device. Ping the owner once. |
+| The remote-access tool hangs | Switch to the fallback path (a direct SSH key over the overlay network) rather than restarting a shared tool. |
+| The build-host workstation runs short of memory | Stop idle emulators through their own console, and keep the busy ones. |
+| A new session takes over | It reads the state file's NOW section and its new-session checklist, leaves intentional waiters alone, and never starts a second controller. |
