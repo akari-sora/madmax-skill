@@ -7,6 +7,10 @@ only (candidate 0.07–0.27 %). An independent verifier recomputed every number 
 models. Its verdict was "confirmed with caveats", and each caveat is listed below with how it was closed. Two further
 bit-identical switches bring the clip to about 104 s (n=1, not part of the claim).
 
+**Later, 4.8x (2026-12-21):** with those two switches, the prefetch-overlap fix (below) and `--w8a8-tile`, a
+same-session control on the fox prompt went from 441.3 s to 91.5 s (4.82x; n=3 per arm, interleaved, md5 equal,
+engine command timed with `/usr/bin/time`). The 12-20 numbers above stay the first claim.
+
 Code, docs and charts are in the public fork: [akari-sora/minimax-h3-mac](https://github.com/akari-sora/minimax-h3-mac)
 (branch `mac-m6`, see `docs/performance.en.md`).
 
