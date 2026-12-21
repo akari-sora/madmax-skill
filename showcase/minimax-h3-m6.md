@@ -102,7 +102,8 @@ where its blocks stay loaded. Four lessons:
   to 79.8 s, with byte-identical output. Lesson: measure the overlap itself, not just the speed-up.
 - **The quantization depends on the host.** No single format won on both Macs:
   - On the 24 GB M6 a 4-bit DiT is the fastest for voice lines, because only it stays loaded: 15.2 s, against
-    24.8 s for W8A8 streamed and 21.1 s with 8 GB of its blocks kept.
+    24.8 s for W8A8 streamed and 21.1 s with 8 GB of its blocks kept (all three in one session; another session
+    measured the same 4-bit recipe at 15.45 s, the figure used below).
   - On the M5 Ultra a W8A8 DiT is the fastest (6.04 s against 6.1 s for 4-bit and 7.25 s for BF16). It is also
     closer to the BF16 voice: speaker similarity 0.990, against 0.935 for 4-bit.
   - For full clips W8A8 wins on both. A recording-driven 480x864 clip took 276.8 s against 404.9 s for BF16 on the
@@ -119,14 +120,8 @@ where its blocks stay loaded. Four lessons:
     track.
 
   The cheapest work is the work the job never needed.
-- **A sandbox that threw away the Metal shader cache.** On the M5 Ultra, the sandboxed job runner runs each job as a
-  separate user whose caches are emptied between jobs,
-  so every job recompiled its Metal shaders. The fix has two parts:
-  - a trusted warm-up run fills a shader-cache template once per release;
-  - each job starts from a copy of that template, and the runner polls for completion instead of sleeping in fixed
-    steps.
-
-  A voice line through the sandboxed job runner went from 21.5 s to 9.6 s (engine 14.8 → 8.4 s, runner overhead
-  6.7 → 1.3 s). Lesson: time the job as the user sees it, not only the engine.
+- **A sandbox that throws away the GPU shader cache.** A sandbox that empties or blocks the GPU shader cache
+  between jobs makes every job recompile its kernels. Fill a shader-cache template once with a trusted warm-up run,
+  and give each job a fresh copy of it. Lesson: time the job as the user sees it, not only the engine.
 
 Docs and both Macs' numbers: `docs/audio-jobs.md`, `docs/p-image.md` and `docs/performance.en.md` in the fork.
